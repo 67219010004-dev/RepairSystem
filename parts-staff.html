@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จัดการอะไหล่ | Staff</title>
+
+    <link rel="stylesheet" href="parts-staff.css">
+    <link rel="stylesheet" href="staff-topbar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="brand.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="logo.svg" alt="RepairSystem">
+            </div>
+            <div class="brand-text">
+                <h2>Repair<span>System</span></h2>
+                <small>Computer Repair Management</small>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <a href="dashboard-staff.html" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="repairs-staff.html" class="nav-link">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>รายการแจ้งซ่อม</span>
+            </a>
+
+            <a href="requests-staff.html" class="nav-link">
+                <i class="fa-solid fa-inbox"></i>
+                <span>คำขอแจ้งซ่อมใหม่</span>
+                <span class="nav-count" id="requestCount">0</span>
+            </a>
+
+            <a href="assignments-staff.html" class="nav-link">
+                <i class="fa-solid fa-user-gear"></i>
+                <span>มอบหมายงานช่าง</span>
+            </a>
+
+            <div class="nav-label">MANAGEMENT</div>
+
+            <a href="equipment-staff.html" class="nav-link">
+                <i class="fa-solid fa-computer"></i>
+                <span>ข้อมูลอุปกรณ์</span>
+            </a>
+
+            <a href="parts-staff.html" class="nav-link active">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>จัดการอะไหล่</span>
+            </a>
+
+            <a href="tracking-staff.html" class="nav-link">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                <span>ติดตามงานซ่อม</span>
+            </a>
+
+            <a href="reports-staff.html" class="nav-link">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>รายงาน</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-help">
+                <div class="help-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <div>
+                    <strong>ต้องการความช่วยเหลือ?</strong>
+                    <small>ติดต่อผู้ดูแลระบบ</small>
+                </div>
+            </div>
+
+            <a href="#" id="profileBtn" class="bottom-link">
+                <i class="fa-regular fa-user"></i>
+                ข้อมูลส่วนตัว
+            </a>
+
+            <a href="#" id="logoutBtn" class="bottom-link logout">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                ออกจากระบบ
+            </a>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="overlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="page-heading">
+                    <div class="breadcrumb">
+                        Management / <span>จัดการอะไหล่</span>
+                    </div>
+                    <h1>จัดการอะไหล่</h1>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="date-display">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate">-</span>
+                </div>
+
+                <div class="top-divider"></div>
+
+                <div class="user-profile">
+                    <div class="user-avatar" id="topAvatar">S</div>
+                    <div class="user-details">
+                        <strong id="topStaffName">Staff</strong>
+                        <span>เจ้าหน้าที่พนักงาน</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down profile-arrow"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="content">
+
+            <!-- WELCOME -->
+            <div class="welcome-section">
+                <div>
+                    <span class="section-tag">PARTS MANAGEMENT</span>
+                    <h2>คลังอะไหล่และวัสดุ</h2>
+                    <p>ตรวจสอบ เพิ่ม แก้ไข และจัดการสต็อกอะไหล่สำหรับงานซ่อม</p>
+                </div>
+
+                <button class="primary-btn" onclick="openAddModal()">
+                    <i class="fa-solid fa-plus"></i>
+                    เพิ่มอะไหล่ใหม่
+                </button>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
+                    <div class="stat-detail">
+                        <span>รายการอะไหล่ทั้งหมด</span>
+                        <h2 id="totalParts">0</h2>
+                        <small>รายการในคลัง</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <div class="stat-detail">
+                        <span>อะไหล่พร้อมใช้งาน</span>
+                        <h2 id="availableParts">0</h2>
+                        <small>มีจำนวนมากกว่า 5 ชิ้น</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div class="stat-detail">
+                        <span>อะไหล่ใกล้หมด</span>
+                        <h2 id="lowParts">0</h2>
+                        <small>เหลือ 1–5 ชิ้น</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </div>
+                    <div class="stat-detail">
+                        <span>อะไหล่หมดสต็อก</span>
+                        <h2 id="outParts">0</h2>
+                        <small>ไม่มีสินค้าเหลือ</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- INVENTORY PANEL -->
+            <div class="inventory-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>
+                            <i class="fa-solid fa-warehouse"></i>
+                            รายการอะไหล่ทั้งหมด
+                        </h3>
+                        <p>ข้อมูลอะไหล่ที่จัดเก็บในระบบ</p>
+                    </div>
+                </div>
+
+                <!-- FILTER -->
+                <div class="filter-area">
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="ค้นหาชื่ออะไหล่ หรือรหัสอะไหล่..."
+                        >
+                    </div>
+
+                    <select id="categoryFilter">
+                        <option value="">ทุกประเภทอะไหล่</option>
+                    </select>
+
+                    <select id="statusFilter">
+                        <option value="">ทุกสถานะ</option>
+                        <option value="available">พร้อมใช้งาน</option>
+                        <option value="low">ใกล้หมด</option>
+                        <option value="out">หมดสต็อก</option>
+                    </select>
+
+                </div>
+
+                <!-- TABLE -->
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>รูปภาพ</th>
+                                <th>รหัสอะไหล่</th>
+                                <th>ชื่ออะไหล่</th>
+                                <th>ประเภท</th>
+                                <th>จำนวนคงเหลือ</th>
+                                <th>ราคาต่อหน่วย</th>
+                                <th>สถานะ</th>
+                                <th>จัดการ</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="partsTable">
+                            <tr>
+                                <td colspan="8" class="empty-row">
+                                    กำลังโหลดข้อมูล...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    <span id="resultCount">แสดง 0 รายการ</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal-overlay" id="partModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <span class="modal-tag">PART INFORMATION</span>
+                <h3 id="modalTitle">เพิ่มอะไหล่ใหม่</h3>
+                <p>กรอกข้อมูลอะไหล่ที่ต้องการบันทึก</p>
+            </div>
+
+            <button class="close-btn" onclick="closeModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="partForm">
+
+            <input type="hidden" id="partId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>รหัสอะไหล่ <span>*</span></label>
+                    <input type="text" id="partCode" placeholder="เช่น PT001" required>
+                </div>
+
+                <div class="form-group">
+                    <label>ชื่ออะไหล่ <span>*</span></label>
+                    <input type="text" id="partName" placeholder="ชื่ออะไหล่" required>
+                </div>
+
+                <div class="form-group">
+                    <label>ประเภทอะไหล่ <span>*</span></label>
+                    <input type="text" id="partCategory" placeholder="เช่น อุปกรณ์คอมพิวเตอร์" required>
+                </div>
+
+                <div class="form-group">
+                    <label>จำนวนคงเหลือ <span>*</span></label>
+                    <input type="number" id="partQuantity" min="0" value="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label>ราคาต่อหน่วย (บาท) <span>*</span></label>
+                    <input type="number" id="partPrice" min="0" step="0.01" value="0" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>รายละเอียดอะไหล่</label>
+                    <textarea id="partDescription" rows="3"
+                        placeholder="รายละเอียดเพิ่มเติม..."></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>รูปภาพอะไหล่</label>
+                    <input type="file" id="partImage" accept="image/*">
+                    <img id="imagePreview" class="image-preview" alt="ตัวอย่างรูปอะไหล่">
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" onclick="closeModal()">
+                    ยกเลิก
+                </button>
+
+                <button type="submit" class="save-btn">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    บันทึกข้อมูล
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- STOCK MODAL -->
+<div class="modal-overlay" id="stockModal">
+
+    <div class="modal stock-modal">
+
+        <div class="modal-header">
+            <div>
+                <span class="modal-tag">STOCK MANAGEMENT</span>
+                <h3>ปรับปรุงจำนวนสต็อก</h3>
+                <p id="stockPartName">รายการอะไหล่</p>
+            </div>
+
+            <button class="close-btn" onclick="closeStockModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="stockForm">
+
+            <input type="hidden" id="stockPartId">
+
+            <div class="form-group">
+                <label>ประเภทการปรับปรุง</label>
+                <select id="stockAction">
+                    <option value="add">เพิ่มจำนวนอะไหล่</option>
+                    <option value="remove">เบิกอะไหล่ออกจากคลัง</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>จำนวน</label>
+                <input type="number" id="stockAmount" min="1" value="1" required>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" onclick="closeStockModal()">
+                    ยกเลิก
+                </button>
+
+                <button type="submit" class="save-btn">
+                    <i class="fa-solid fa-check"></i>
+                    ยืนยัน
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="session-tab.js"></script>
+    <script src="notifications-shared.js" defer></script>
+    
+<script src="parts-shared.js"></script>
+<script src="parts-staff.js"></script>
+<script src="withdrawals-panel.js"></script>
+
+<script src="role-profile-date.js"></script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายงาน | RepairSystem</title>
+
+    <link rel="stylesheet" href="dashboard-staff.css">
+    <link rel="stylesheet" href="reports-staff.css">
+    <link rel="stylesheet" href="staff-topbar.css">
+
+    <script src="session-tab.js"></script>
+    <script src="notifications-shared.js" defer></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="brand.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar: ใช้โครงสร้างเดียวกับ Dashboard -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="logo.svg" alt="RepairSystem">
+            </div>
+            <div class="brand-text">
+                <h2>Repair<span>System</span></h2>
+                <small>Computer Repair Management</small>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <a href="dashboard-staff.html" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="repairs-staff.html" class="nav-link">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>รายการแจ้งซ่อม</span>
+            </a>
+
+            <a href="requests-staff.html" class="nav-link">
+                <i class="fa-solid fa-inbox"></i>
+                <span>คำขอแจ้งซ่อมใหม่</span>
+                <span class="nav-count" id="requestCount">0</span>
+            </a>
+
+            <a href="assignments-staff.html" class="nav-link">
+                <i class="fa-solid fa-user-gear"></i>
+                <span>มอบหมายงานช่าง</span>
+            </a>
+
+            <div class="nav-label">MANAGEMENT</div>
+
+            <a href="equipment-staff.html" class="nav-link">
+                <i class="fa-solid fa-computer"></i>
+                <span>ข้อมูลอุปกรณ์</span>
+            </a>
+
+            <a href="parts-staff.html" class="nav-link">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>จัดการอะไหล่</span>
+            </a>
+
+            <a href="tracking-staff.html" class="nav-link">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                <span>ติดตามงานซ่อม</span>
+            </a>
+
+            <a href="reports-staff.html" class="nav-link active">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>รายงาน</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help">
+                <div class="help-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <div>
+                    <strong>ต้องการความช่วยเหลือ?</strong>
+                    <small>ติดต่อผู้ดูแลระบบ</small>
+                </div>
+            </div>
+
+            <a href="#" id="profileBtn" class="bottom-link">
+                <i class="fa-regular fa-user"></i>
+                ข้อมูลส่วนตัว
+            </a>
+
+            <a href="#" id="logoutBtn" class="bottom-link logout">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                ออกจากระบบ
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2>รายงาน</h2>
+                    <p>Reports / สรุปข้อมูลการแจ้งซ่อม</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="date-display">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate">-</span>
+                </div>
+
+                <div class="top-divider"></div>
+
+                <div class="user-profile">
+                    <div class="user-avatar" id="userAvatar">S</div>
+                    <div class="user-details">
+                        <strong id="staffName">Staff</strong>
+                        <span>เจ้าหน้าที่พนักงาน</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down profile-arrow"></i>
+                </div>
+
+            </div>
+        </header>
+
+        <div class="content">
+
+            <!-- Welcome -->
+            <section class="welcome-section">
+                <div class="welcome-text">
+                    <span class="welcome-tag">
+                        <i class="fa-solid fa-chart-line"></i>
+                        REPORT CENTER
+                    </span>
+
+                    <h1>รายงานและสถิติงานซ่อม</h1>
+
+                    <p>
+                        สรุปข้อมูลการแจ้งซ่อม ตรวจสอบสถานะ
+                        และติดตามผลการดำเนินงานภายในระบบ
+                    </p>
+                </div>
+
+                <div class="welcome-art">
+                    <div class="art-circle circle-one"></div>
+                    <div class="art-circle circle-two"></div>
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <i class="fa-solid fa-file-lines small-tool"></i>
+                </div>
+            </section>
+
+            <!-- Filter -->
+            <section class="section-block">
+                <div class="section-title">
+                    <div>
+                        <h3>ตัวกรองข้อมูลรายงาน</h3>
+                        <p>เลือกช่วงเวลาและสถานะที่ต้องการตรวจสอบ</p>
+                    </div>
+                </div>
+
+                <div class="panel report-filter">
+                    <div class="filter-grid">
+
+                        <div class="filter-group">
+                            <label for="startDate">วันที่เริ่มต้น</label>
+                            <input type="date" id="startDate">
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="endDate">วันที่สิ้นสุด</label>
+                            <input type="date" id="endDate">
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="statusFilter">สถานะงานซ่อม</label>
+                            <select id="statusFilter">
+                                <option value="">ทุกสถานะ</option>
+                                <option value="pending">รอตรวจสอบ</option>
+                                <option value="working">กำลังดำเนินการ</option>
+                                <option value="completed">เสร็จสิ้น</option>
+                                <option value="rejected">ไม่รับซ่อม</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="searchReport">ค้นหาข้อมูล</label>
+                            <input type="text" id="searchReport"
+                                placeholder="ค้นหารหัสงาน / อุปกรณ์ / ผู้แจ้ง">
+                        </div>
+
+                    </div>
+
+                    <div class="filter-actions">
+                        <button type="button" id="resetFilter" class="btn-reset">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            ล้างตัวกรอง
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics -->
+            <section class="section-block">
+
+                <div class="section-title">
+                    <div>
+                        <h3>ภาพรวมงานซ่อม</h3>
+                        <p>สรุปจำนวนงานตามสถานะปัจจุบัน</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon icon-blue">
+                                <i class="fa-solid fa-clipboard-list"></i>
+                            </div>
+                            <span class="stat-label">งานทั้งหมด</span>
+                        </div>
+                        <h2 id="totalJobs">0</h2>
+                        <div class="stat-bottom">
+                            <span>รายการแจ้งซ่อมทั้งหมด</span>
+                            <i class="fa-solid fa-chart-column"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon icon-orange">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <span class="stat-label">รอตรวจสอบ</span>
+                        </div>
+                        <h2 id="pendingJobs">0</h2>
+                        <div class="stat-bottom">
+                            <span>งานที่รอดำเนินการ</span>
+                            <i class="fa-solid fa-hourglass-half"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon icon-purple">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+                            <span class="stat-label">กำลังดำเนินการ</span>
+                        </div>
+                        <h2 id="workingJobs">0</h2>
+                        <div class="stat-bottom">
+                            <span>งานที่อยู่ระหว่างซ่อม</span>
+                            <i class="fa-solid fa-rotate"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon icon-green">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <span class="stat-label">ซ่อมเสร็จแล้ว</span>
+                        </div>
+                        <h2 id="completedJobs">0</h2>
+                        <div class="stat-bottom">
+                            <span>งานที่ดำเนินการเสร็จสิ้น</span>
+                            <i class="fa-solid fa-check-double"></i>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Charts -->
+            <section class="section-block">
+
+                <div class="section-title">
+                    <div>
+                        <h3>กราฟสรุปผลการดำเนินงาน</h3>
+                        <p>แสดงข้อมูลสถิติการแจ้งซ่อมในรูปแบบกราฟ</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid report-chart-grid">
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>จำนวนงานซ่อมรายเดือน</h3>
+                                <p>เปรียบเทียบจำนวนรายการแจ้งซ่อม</p>
+                            </div>
+                            <i class="fa-solid fa-chart-column chart-menu"></i>
+                        </div>
+
+                        <div class="chart-container report-chart">
+                            <canvas id="monthlyChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>สัดส่วนสถานะงานซ่อม</h3>
+                                <p>จำแนกงานตามสถานะปัจจุบัน</p>
+                            </div>
+                            <i class="fa-solid fa-chart-pie chart-menu"></i>
+                        </div>
+
+                        <div class="chart-container report-chart">
+                            <canvas id="statusChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Report Table -->
+            <section class="section-block">
+
+                <div class="section-title">
+                    <div>
+                        <h3>รายละเอียดรายการแจ้งซ่อม</h3>
+                        <p>ข้อมูลรายการแจ้งซ่อมตามเงื่อนไขที่เลือก</p>
+                    </div>
+
+                    <button type="button" class="btn-print" id="printReport">
+                        <i class="fa-solid fa-print"></i>
+                        พิมพ์รายงาน
+                    </button>
+                </div>
+
+                <div class="panel">
+
+                    <div class="report-result">
+                        พบข้อมูลทั้งหมด <strong id="resultCount">0</strong> รายการ
+                    </div>
+
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ลำดับ</th>
+                                    <th>รหัสงาน</th>
+                                    <th>วันที่แจ้ง</th>
+                                    <th>ผู้แจ้งซ่อม</th>
+                                    <th>อุปกรณ์</th>
+                                    <th>ช่างผู้รับผิดชอบ</th>
+                                    <th>สถานะ</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="reportTable">
+                                <tr>
+                                    <td colspan="7" class="empty-state">
+                                        ยังไม่มีข้อมูลการแจ้งซ่อม
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </section>
+
+            <footer class="footer">
+                <span>© 2026 RepairSystem</span>
+                <span>Computer Repair Management System</span>
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<script src="reports-staff.js"></script>
+<script src="role-profile-date.js"></script>
+</body>
+</html>

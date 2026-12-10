@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ประวัติการซ่อม | Technician - RepairSystem</title>
+
+    <!-- ใช้ CSS หลักจาก Dashboard เพื่อให้ Sidebar เหมือนกัน -->
+    <link rel="stylesheet" href="dashboard-technician.css">
+    <link rel="stylesheet" href="history-technician.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="brand.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR : SAME AS DASHBOARD ================= -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="logo.svg" alt="RepairSystem">
+            </div>
+
+            <div class="brand-text">
+                <h2>Repair<span>System</span></h2>
+                <small>Computer Repair Management</small>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <a href="dashboard-technician.html" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="jobs-technician.html" class="nav-link">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>งานซ่อมที่ได้รับมอบหมาย</span>
+                <span class="nav-count" id="sidebarJobCount">0</span>
+            </a>
+
+            <a href="repair-detail-technician.html" class="nav-link">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <span>รายละเอียดงานซ่อม</span>
+            </a>
+
+            <div class="nav-label">MANAGEMENT</div>
+
+            <a href="parts-technician.html" class="nav-link">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>เบิกอะไหล่</span>
+            </a>
+
+            <a href="tracking-technician.html" class="nav-link">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>อัปเดตสถานะงานซ่อม</span>
+            </a>
+
+            <a href="history-technician.html" class="nav-link active">
+                <i class="fa-solid fa-file-circle-check"></i>
+                <span>ประวัติการซ่อม</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-help">
+                <div class="help-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+
+                <div class="help-text">
+                    <strong>ต้องการความช่วยเหลือ?</strong>
+                    <span>ติดต่อผู้ดูแลระบบ</span>
+                </div>
+            </div>
+
+            <a href="profile-technician.html" class="bottom-link">
+                <i class="fa-regular fa-user"></i>
+                <span>ข้อมูลส่วนตัว</span>
+            </a>
+
+            <a href="#" id="logoutBtn" class="bottom-link logout">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>ออกจากระบบ</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="page-heading">
+                    <h1>ประวัติการซ่อม</h1>
+                    <p>Technician / Repair History</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="top-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate">-</span>
+                </div>
+
+                <div class="top-profile">
+                    <div class="profile-avatar" id="userAvatar">T</div>
+
+                    <div class="profile-info">
+                        <strong id="technicianName">ช่างเทคนิค</strong>
+                        <span>ช่างเทคนิค</span>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-down profile-arrow"></i>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- CONTENT -->
+        <div class="content history-content">
+
+            <!-- WELCOME -->
+            <section class="welcome-section history-welcome">
+
+                <div class="welcome-text">
+
+                    <div class="welcome-tag">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        TECHNICIAN WORKSPACE
+                    </div>
+
+                    <h2>ประวัติการซ่อม <span>ของฉัน</span></h2>
+
+                    <p>
+                        ตรวจสอบประวัติการดำเนินงานซ่อมย้อนหลัง
+                        และรายละเอียดงานซ่อมที่คุณเคยได้รับมอบหมาย
+                    </p>
+
+                    <div class="welcome-date">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>Repair History Records</span>
+                    </div>
+
+                </div>
+
+                <div class="welcome-art">
+                    <div class="welcome-circle circle-one"></div>
+                    <div class="welcome-circle circle-two"></div>
+                    <div class="welcome-icon">
+                        <i class="fa-solid fa-file-circle-check"></i>
+                    </div>
+                    <div class="welcome-small-icon">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-clipboard-list"></i>
+                        </div>
+                        <span class="stat-label">งานซ่อมทั้งหมด</span>
+                    </div>
+
+                    <div class="stat-number" id="totalHistory">0</div>
+                    <div class="stat-description">งานที่เคยรับผิดชอบทั้งหมด</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <span class="stat-label">ซ่อมสำเร็จ</span>
+                    </div>
+
+                    <div class="stat-number" id="completedHistory">0</div>
+                    <div class="stat-description">งานที่ดำเนินการซ่อมสำเร็จ</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-box"></i>
+                        </div>
+                        <span class="stat-label">ส่งมอบแล้ว</span>
+                    </div>
+
+                    <div class="stat-number" id="deliveredHistory">0</div>
+                    <div class="stat-description">งานที่ส่งคืนเรียบร้อยแล้ว</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </div>
+                        <span class="stat-label">ไม่รับซ่อม</span>
+                    </div>
+
+                    <div class="stat-number" id="rejectedHistory">0</div>
+                    <div class="stat-description">งานที่ไม่ได้ดำเนินการซ่อม</div>
+                </div>
+
+            </section>
+
+            <!-- HISTORY TABLE -->
+            <section class="panel history-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3><i class="fa-solid fa-clock-rotate-left"></i> รายการประวัติการซ่อม</h3>
+                        <p>ประวัติงานซ่อมที่ผ่านการดำเนินการแล้ว</p>
+                    </div>
+
+                    <div class="history-record-count">
+                        <i class="fa-solid fa-list"></i>
+                        ทั้งหมด <strong id="recordCount">0</strong> รายการ
+                    </div>
+                </div>
+
+                <!-- FILTER -->
+                <div class="history-filter">
+
+                    <div class="history-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput"
+                            placeholder="ค้นหาเลขที่แจ้งซ่อม อุปกรณ์ หรือผู้แจ้ง...">
+                    </div>
+
+                    <div class="history-filter-actions">
+
+                        <select id="statusFilter">
+                            <option value="">ทุกสถานะ</option>
+                            <option value="ซ่อมเสร็จ">ซ่อมเสร็จ</option>
+                            <option value="ส่งมอบแล้ว">ส่งมอบแล้ว</option>
+                            <option value="ไม่รับซ่อม">ไม่รับซ่อม</option>
+                        </select>
+
+                        <input type="date" id="dateFilter">
+
+                        <button class="history-reset" id="resetFilter">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            ล้างตัวกรอง
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- TABLE -->
+                <div class="table-wrapper">
+
+                    <table class="data-table history-table">
+
+                        <thead>
+                            <tr>
+                                <th>ลำดับ</th>
+                                <th>เลขที่แจ้งซ่อม</th>
+                                <th>อุปกรณ์</th>
+                                <th>ผู้แจ้งซ่อม</th>
+                                <th>วันที่ดำเนินการ</th>
+                                <th>อัปเดตล่าสุด</th>
+                                <th>สถานะ</th>
+                                <th>รายละเอียด</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyTableBody">
+                            <tr>
+                                <td colspan="8" class="empty-cell">
+                                    กำลังโหลดข้อมูล...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- PAGINATION -->
+                <div class="history-pagination">
+                    <p id="paginationInfo">แสดง 0 รายการ</p>
+                    <div class="pagination" id="pagination"></div>
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <span>© 2026 RepairSystem - Computer Repair Management System</span>
+                <span>Chonburi Technical College</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="history-modal-overlay" id="detailModal">
+
+    <div class="history-modal">
+
+        <div class="history-modal-header">
+            <div>
+                <h2>
+                    <i class="fa-solid fa-file-circle-info"></i>
+                    รายละเอียดประวัติการซ่อม
+                </h2>
+                <p>ข้อมูลรายละเอียดของงานซ่อมย้อนหลัง</p>
+            </div>
+
+            <button class="history-close-modal" id="closeModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="history-modal-body" id="modalContent"></div>
+
+        <div class="history-modal-footer">
+            <button class="history-close-detail" id="closeDetailBtn">
+                ปิดหน้าต่าง
+            </button>
+        </div>
+
+    </div>
+
+</div>
+<script src="session-tab.js"></script>
+    <script src="data-migration.js"></script>
+    <script src="notifications-shared.js" defer></script>
+    
+<script src="tech-resolver.js"></script>
+
+<script src="history-technician.js"></script>
+
+<script src="role-profile-date.js"></script>
+</body>
+</html>

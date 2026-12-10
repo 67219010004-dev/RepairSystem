@@ -1,0 +1,525 @@
+@import url("https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap");
+
+/* =========================================================
+   REGISTER PAGE
+   - แบนเนอร์ซ้ายใช้คลาส rb-* (ไม่ซ้ำกับ style.css)
+   ========================================================= */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: #eef2fa; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #eef2fa;
+}
+
+.register-page {
+    --rg-ink: #0b1b3f;
+    --rg-muted: #7b8aa5;
+    --rg-line: #e3e9f4;
+    --rg-field: #f7f9fd;
+    --rg-blue: #1355c4;
+    --rg-cyan: #20b4e0;
+    --rg-cyan-bright: #3dd6e6;
+    --rg-grad: linear-gradient(90deg, #1355c4 0%, #20b4e0 100%);
+
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 28px;
+    color: var(--rg-ink);
+    font-family: "Prompt", "Segoe UI", Tahoma, sans-serif;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    background: transparent;
+}
+
+.register-page * { font-family: inherit; }
+
+/* ---------- กรอบหลัก ---------- */
+.register-page .register-container {
+    width: 100%;
+    max-width: 1120px;
+    min-height: 640px;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    background: #fff;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow:
+        0 28px 50px -20px rgba(11, 27, 63, 0.32),
+        0 10px 22px -10px rgba(11, 27, 63, 0.14);
+    animation: rg-appear 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* =========================================================
+   LEFT PANEL  (rb-*)
+   ========================================================= */
+.register-page .rb-panel {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: space-between;
+    margin: 0;
+    padding: 40px 38px 32px;
+    overflow: hidden;
+    text-align: left;
+    color: #fff;
+    background:
+        radial-gradient(circle at 80% 14%, rgba(61, 214, 230, 0.28), transparent 38%),
+        radial-gradient(circle at 8% 100%, rgba(19, 85, 196, 0.55), transparent 52%),
+        linear-gradient(160deg, #061a3d 0%, #0a2f6b 48%, #1260b8 100%);
+}
+
+/* วงแหวน + แสงเรือง ด้านหลังเนื้อหา */
+.register-page .rb-panel::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 340px;
+    height: 340px;
+    right: -130px;
+    bottom: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    box-shadow: 0 0 0 40px rgba(255, 255, 255, 0.03), 0 0 0 80px rgba(255, 255, 255, 0.02);
+    animation: rg-float 14s ease-in-out infinite alternate;
+}
+
+.register-page .rb-panel::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 240px;
+    height: 240px;
+    left: -100px;
+    top: 38%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(61, 214, 230, 0.22), transparent 70%);
+    animation: rg-float 18s ease-in-out infinite alternate-reverse;
+}
+
+/* ---- บน: โลโก้ ---- */
+.register-page .rb-brand {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    animation: rg-rise 0.6s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.register-page .rb-brand-icon {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(6px);
+    font-size: 24px;
+    line-height: 1;
+    transition: transform 0.6s ease;
+}
+
+.register-page .rb-brand:hover .rb-brand-icon { transform: rotate(90deg); }
+
+/* ---- กลาง: ข้อความหลัก ---- */
+.register-page .rb-main {
+    display: block;
+    width: 100%;
+    margin: 36px 0;
+}
+
+.register-page .rb-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 20px;
+    padding: 7px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #bfe9ff;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    white-space: nowrap;
+    animation: rg-rise 0.6s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.register-page .rb-tag::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--rg-cyan-bright);
+    box-shadow: 0 0 0 4px rgba(61, 214, 230, 0.2);
+}
+
+.register-page .rb-title {
+    margin: 0 0 16px;
+    padding: 0;
+    text-align: left;
+    font-size: clamp(30px, 3.2vw, 40px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: #fff;
+    background-image: linear-gradient(180deg, #ffffff 30%, #bfe9ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rg-rise 0.6s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.register-page .rb-desc {
+    max-width: 340px;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    color: #cfe3fa;
+    font-size: 14.5px;
+    line-height: 1.85;
+    animation: rg-rise 0.6s 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* ---- รายการจุดเด่น ---- */
+.register-page .rb-list {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin: 30px 0 0;
+    padding: 0;
+}
+
+.register-page .rb-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 11px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #eaf4ff;
+    font-size: 14px;
+    transition: transform 0.25s ease, background 0.25s ease;
+    animation: rg-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.register-page .rb-item:nth-child(1) { animation-delay: 0.5s; }
+.register-page .rb-item:nth-child(2) { animation-delay: 0.6s; }
+.register-page .rb-item:nth-child(3) { animation-delay: 0.7s; }
+
+.register-page .rb-item:hover {
+    transform: translateX(6px);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.register-page .rb-check {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1a8fe0, #3dd6e6);
+    color: #04204a;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.register-page .rb-text { flex: 1; min-width: 0; }
+
+/* ---- ล่าง ---- */
+.register-page .rb-foot {
+    margin: 0;
+    padding: 18px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    color: #9cbddd;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+}
+
+/* =========================================================
+   RIGHT CONTENT
+   ========================================================= */
+.register-page .register-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0;
+    padding: 44px 52px;
+    background: #fff;
+}
+
+.register-page .register-header {
+    margin: 0 0 28px;
+    animation: rg-rise 0.6s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.register-page .header-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 10px;
+    color: #1a7fd8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+}
+
+.register-page .header-label::before {
+    content: "";
+    width: 24px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--rg-grad);
+}
+
+.register-page .register-header h2 {
+    margin: 0 0 6px;
+    color: var(--rg-ink);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.register-page .register-header p {
+    margin: 0;
+    color: var(--rg-muted);
+    font-size: 14px;
+}
+
+/* ---------- ฟอร์ม ---------- */
+.register-page .register-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.register-page .form-group {
+    min-width: 0;
+    animation: rg-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.register-page .form-group:nth-child(1) { animation-delay: 0.20s; }
+.register-page .form-group:nth-child(2) { animation-delay: 0.26s; }
+.register-page .form-group:nth-child(3) { animation-delay: 0.32s; }
+.register-page .form-group:nth-child(4) { animation-delay: 0.38s; }
+.register-page .form-group:nth-child(5) { animation-delay: 0.44s; }
+.register-page .form-group:nth-child(6) { animation-delay: 0.50s; }
+
+.register-page .form-group label {
+    display: block;
+    margin: 0 0 8px;
+    color: #344b68;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.register-page .form-group input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--rg-line);
+    border-radius: 12px;
+    outline: none;
+    background: var(--rg-field);
+    color: var(--rg-ink);
+    font-size: 14px;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.register-page .form-group input::placeholder { color: #a9b5c8; }
+.register-page .form-group input:hover { border-color: #c9d8f0; }
+
+.register-page .form-group input:focus {
+    background: #fff;
+    border-color: var(--rg-cyan);
+    box-shadow: 0 0 0 4px rgba(32, 180, 224, 0.15);
+}
+
+.register-page .form-group input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 40px #fff inset;
+    -webkit-text-fill-color: var(--rg-ink);
+}
+
+/* ---------- ปุ่ม ---------- */
+.register-page .register-button {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 52px;
+    margin: 26px 0 0;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--rg-grad);
+    color: #fff;
+    font-size: 15.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 12px 24px rgba(19, 85, 196, 0.28);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.register-page .register-button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 40%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+}
+
+.register-page .register-button span {
+    font-size: 20px;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+.register-page .register-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px rgba(19, 85, 196, 0.36);
+}
+
+.register-page .register-button:hover::after { left: 130%; }
+.register-page .register-button:hover span { transform: translateX(4px); }
+.register-page .register-button:active { transform: scale(0.985); }
+
+.register-page .register-button:focus-visible {
+    outline: 3px solid rgba(32, 180, 224, 0.5);
+    outline-offset: 3px;
+}
+
+.register-page .register-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ---------- ข้อความ + ท้ายฟอร์ม ---------- */
+.register-page .form-message {
+    min-height: 22px;
+    margin: 12px 0 0;
+    text-align: center;
+    font-size: 13px;
+}
+
+.register-page .register-footer {
+    margin-top: 14px;
+    text-align: center;
+    color: var(--rg-muted);
+    font-size: 13px;
+}
+
+.register-page .register-footer a {
+    margin-left: 4px;
+    color: #1a7fd8;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-page .register-footer a:hover { text-decoration: underline; }
+
+.register-page .register-note {
+    margin-top: 26px;
+    text-align: center;
+    color: #a3b0c3;
+    font-size: 11px;
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+@keyframes rg-appear {
+    from { opacity: 0; transform: translateY(18px) scale(0.99); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes rg-rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes rg-float {
+    from { transform: translate(0, 0); }
+    to   { transform: translate(-16px, -22px); }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 980px) {
+    .register-page .register-container { grid-template-columns: 0.8fr 1.2fr; }
+    .register-page .rb-panel { padding: 32px 26px 26px; }
+    .register-page .register-content { padding: 36px 30px; }
+    .register-page .rb-title { font-size: 30px; }
+}
+
+@media (max-width: 760px) {
+    .register-page { align-items: flex-start; padding: 14px; }
+
+    .register-page .register-container {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        border-radius: 22px;
+    }
+
+    .register-page .rb-panel { padding: 26px 22px 22px; }
+    .register-page .rb-main { margin: 24px 0 8px; }
+    .register-page .rb-title { font-size: 28px; }
+    .register-page .rb-desc { max-width: none; font-size: 13px; }
+
+    .register-page .rb-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 18px;
+    }
+
+    .register-page .rb-item { padding: 8px 12px; font-size: 12.5px; }
+    .register-page .rb-item:hover { transform: none; }
+    .register-page .rb-foot { display: none; }
+
+    .register-page .register-content { padding: 28px 22px 26px; }
+    .register-page .register-header h2 { font-size: 26px; }
+}
+
+@media (max-width: 440px) {
+    .register-page .register-grid { grid-template-columns: 1fr; gap: 14px; }
+    .register-page .register-content { padding: 24px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .register-page *, .register-page *::before, .register-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

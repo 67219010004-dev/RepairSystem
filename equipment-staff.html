@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อมูลอุปกรณ์ | Staff</title>
+
+    <link rel="stylesheet" href="equipment-staff.css">
+    <link rel="stylesheet" href="staff-topbar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="brand.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="logo.svg" alt="RepairSystem">
+            </div>
+            <div class="brand-text">
+                <h2>Repair<span>System</span></h2>
+                <small>Computer Repair Management</small>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <a href="dashboard-staff.html" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="repairs-staff.html" class="nav-link">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>รายการแจ้งซ่อม</span>
+            </a>
+
+            <a href="requests-staff.html" class="nav-link">
+                <i class="fa-solid fa-inbox"></i>
+                <span>คำขอแจ้งซ่อมใหม่</span>
+                <span class="nav-count" id="requestCount">0</span>
+            </a>
+
+            <a href="assignments-staff.html" class="nav-link">
+                <i class="fa-solid fa-user-gear"></i>
+                <span>มอบหมายงานช่าง</span>
+            </a>
+
+            <div class="nav-label">MANAGEMENT</div>
+
+            <a href="equipment-staff.html" class="nav-link active">
+                <i class="fa-solid fa-computer"></i>
+                <span>ข้อมูลอุปกรณ์</span>
+            </a>
+
+            <a href="parts-staff.html" class="nav-link">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>จัดการอะไหล่</span>
+            </a>
+
+            <a href="tracking-staff.html" class="nav-link">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                <span>ติดตามงานซ่อม</span>
+            </a>
+
+            <a href="reports-staff.html" class="nav-link">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>รายงาน</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-help">
+                <div class="help-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <div>
+                    <strong>ต้องการความช่วยเหลือ?</strong>
+                    <small>ติดต่อผู้ดูแลระบบ</small>
+                </div>
+            </div>
+
+            <a href="#" id="profileBtn" class="bottom-link">
+                <i class="fa-regular fa-user"></i>
+                ข้อมูลส่วนตัว
+            </a>
+
+            <a href="#" id="logoutBtn" class="bottom-link logout">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                ออกจากระบบ
+            </a>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="overlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <div class="breadcrumb">
+                        Management / <span>ข้อมูลอุปกรณ์</span>
+                    </div>
+                    <h1>ข้อมูลอุปกรณ์</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="date-display">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate">-</span>
+                </div>
+
+                <div class="top-divider"></div>
+
+                <div class="user-profile">
+                    <div class="user-avatar" id="topAvatar">S</div>
+                    <div class="user-details">
+                        <strong id="topStaffName">Staff</strong>
+                        <span>เจ้าหน้าที่พนักงาน</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down profile-arrow"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="page-content">
+
+            <!-- PAGE BANNER -->
+            <div class="welcome-banner">
+                <div>
+                    <span class="banner-tag">EQUIPMENT MANAGEMENT</span>
+                    <h2>จัดการทะเบียนอุปกรณ์</h2>
+                    <p>จัดเก็บ ตรวจสอบ และจัดการข้อมูลอุปกรณ์ภายในวิทยาลัย</p>
+                </div>
+
+                <div class="banner-icon">
+                    <i class="fa-solid fa-computer"></i>
+                </div>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-computer"></i>
+                    </div>
+                    <div>
+                        <p>อุปกรณ์ทั้งหมด</p>
+                        <h3 id="totalEquipment">0</h3>
+                        <span>รายการในทะเบียน</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <p>พร้อมใช้งาน</p>
+                        <h3 id="readyEquipment">0</h3>
+                        <span>อุปกรณ์ปกติ</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <div>
+                        <p>กำลังซ่อม</p>
+                        <h3 id="repairEquipment">0</h3>
+                        <span>อยู่ระหว่างดำเนินการ</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                    </div>
+                    <div>
+                        <p>ชำรุด</p>
+                        <h3 id="brokenEquipment">0</h3>
+                        <span>ไม่พร้อมใช้งาน</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- EQUIPMENT TABLE -->
+            <section class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>
+                            <i class="fa-solid fa-list"></i>
+                            ทะเบียนอุปกรณ์
+                        </h2>
+                        <p>รายการอุปกรณ์ทั้งหมดที่บันทึกไว้ในระบบ</p>
+                    </div>
+
+                    <button class="add-btn" id="addEquipmentBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        เพิ่มอุปกรณ์
+                    </button>
+                </div>
+
+                <div class="filter-bar">
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="ค้นหารหัส ชื่ออุปกรณ์ หรือสถานที่..."
+                        >
+                    </div>
+
+                    <select id="typeFilter">
+                        <option value="all">อุปกรณ์ทุกประเภท</option>
+                        <option value="คอมพิวเตอร์">คอมพิวเตอร์</option>
+                        <option value="โน้ตบุ๊ก">โน้ตบุ๊ก</option>
+                        <option value="เครื่องพิมพ์">เครื่องพิมพ์</option>
+                        <option value="อุปกรณ์เครือข่าย">อุปกรณ์เครือข่าย</option>
+                        <option value="อื่น ๆ">อื่น ๆ</option>
+                    </select>
+
+                    <select id="statusFilter">
+                        <option value="all">ทุกสถานะ</option>
+                        <option value="พร้อมใช้งาน">พร้อมใช้งาน</option>
+                        <option value="กำลังซ่อม">กำลังซ่อม</option>
+                        <option value="ชำรุด">ชำรุด</option>
+                    </select>
+
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>รหัสอุปกรณ์</th>
+                                <th>ชื่ออุปกรณ์</th>
+                                <th>ประเภท</th>
+                                <th>ยี่ห้อ / รุ่น</th>
+                                <th>สถานที่ใช้งาน</th>
+                                <th>สถานะ</th>
+                                <th>จัดการ</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="equipmentTable">
+                            <tr>
+                                <td colspan="7" class="empty-cell">
+                                    กำลังโหลดข้อมูล...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    <span id="resultCount">แสดง 0 รายการ</span>
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- EQUIPMENT MODAL -->
+<div class="modal-overlay" id="equipmentModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <span class="modal-tag">EQUIPMENT INFORMATION</span>
+                <h2 id="modalTitle">เพิ่มข้อมูลอุปกรณ์</h2>
+            </div>
+
+            <button class="close-btn" id="closeModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="equipmentForm">
+
+            <div class="modal-body">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="equipmentId">
+                            รหัสอุปกรณ์ <span>*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="equipmentId"
+                            placeholder="เช่น EQ001"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="equipmentName">
+                            ชื่ออุปกรณ์ <span>*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="equipmentName"
+                            placeholder="ชื่ออุปกรณ์"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="equipmentType">
+                            ประเภทอุปกรณ์ <span>*</span>
+                        </label>
+                        <select id="equipmentType" required>
+                            <option value="">-- เลือกประเภท --</option>
+                            <option>คอมพิวเตอร์</option>
+                            <option>โน้ตบุ๊ก</option>
+                            <option>เครื่องพิมพ์</option>
+                            <option>อุปกรณ์เครือข่าย</option>
+                            <option>อื่น ๆ</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="equipmentBrand">ยี่ห้อ</label>
+                        <input
+                            type="text"
+                            id="equipmentBrand"
+                            placeholder="เช่น Dell, HP, Lenovo"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="equipmentModel">รุ่น</label>
+                        <input
+                            type="text"
+                            id="equipmentModel"
+                            placeholder="รุ่นอุปกรณ์"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="equipmentLocation">สถานที่ใช้งาน</label>
+                        <input
+                            type="text"
+                            id="equipmentLocation"
+                            placeholder="เช่น ห้องปฏิบัติการคอมพิวเตอร์"
+                        >
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="equipmentStatus">สถานะอุปกรณ์</label>
+                        <select id="equipmentStatus">
+                            <option value="พร้อมใช้งาน">พร้อมใช้งาน</option>
+                            <option value="กำลังซ่อม">กำลังซ่อม</option>
+                            <option value="ชำรุด">ชำรุด</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="equipmentNote">หมายเหตุ</label>
+                        <textarea
+                            id="equipmentNote"
+                            rows="3"
+                            placeholder="รายละเอียดเพิ่มเติม (ถ้ามี)"
+                        ></textarea>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="cancel-btn" id="cancelBtn">
+                    ยกเลิก
+                </button>
+
+                <button type="submit" class="confirm-btn">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    บันทึกข้อมูล
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="session-tab.js"></script>
+    <script src="notifications-shared.js" defer></script>
+    
+<script src="equipment-staff.js"></script>
+
+<script src="role-profile-date.js"></script>
+</body>
+</html>

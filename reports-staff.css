@@ -1,0 +1,254 @@
+
+/* =========================================
+   REPORT PAGE - EXTEND DASHBOARD CSS
+========================================= */
+
+.report-filter {
+    margin-bottom: 0;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.filter-group label {
+    color: #65758c;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.filter-group input,
+.filter-group select {
+    width: 100%;
+    height: 40px;
+    border: 1px solid #e3e9f2;
+    border-radius: 8px;
+    padding: 0 11px;
+    background: #fbfcfe;
+    color: #34445d;
+    font-size: 11px;
+    outline: none;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    border-color: #5591f5;
+    box-shadow: 0 0 0 3px #2563eb12;
+    background: #fff;
+}
+
+.filter-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.btn-reset {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border: 1px solid #dce6f5;
+    background: white;
+    color: #526783;
+    border-radius: 8px;
+    font-size: 11px;
+    transition: .2s;
+}
+
+.btn-reset:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: #f5f9ff;
+}
+
+.report-chart-grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+}
+
+.report-chart {
+    height: 250px;
+}
+
+.report-result {
+    padding: 15px 0;
+    color: #8491a5;
+    font-size: 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 5px;
+}
+
+.report-result strong {
+    color: var(--primary);
+    font-size: 13px;
+    margin: 0 3px;
+}
+
+.btn-print {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(100deg, #327be8, #2563c7);
+    color: white;
+    font-size: 11px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, .15);
+    transition: .2s;
+}
+
+.btn-print:hover {
+    background: #174bc0;
+    transform: translateY(-2px);
+}
+
+.status-label {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 5px 9px;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.status-pending {
+    background: #fff3df;
+    color: #d99029;
+}
+
+.status-working {
+    background: #f0eaff;
+    color: #7659c8;
+}
+
+.status-completed {
+    background: #e6f7ed;
+    color: #27945d;
+}
+
+.status-rejected {
+    background: #ffeded;
+    color: #df5252;
+}
+
+.status-other {
+    background: #eef1f5;
+    color: #758398;
+}
+
+@media (max-width: 1150px) {
+    .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .report-chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .report-chart {
+        height: 220px;
+    }
+
+    .section-block > .section-title {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .btn-print {
+        padding: 8px 11px;
+        font-size: 10px;
+    }
+}
+
+@media print {
+    @page {
+        size: landscape;
+        margin: 12mm;
+    }
+
+    body {
+        background: white;
+    }
+
+    .sidebar,
+    .topbar,
+    .sidebar-overlay,
+    .report-filter,
+    .btn-print,
+    .footer {
+        display: none !important;
+    }
+
+    .main-content {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .content {
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .welcome-section {
+        background: #174a9d !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .panel,
+    .stat-card {
+        break-inside: avoid;
+        box-shadow: none;
+    }
+
+    .report-chart-grid {
+        grid-template-columns: 1.5fr 1fr;
+    }
+
+    .table-scroll {
+        overflow: visible;
+    }
+
+    table {
+        white-space: normal;
+    }
+}
+
+
+/* Keep the Staff dashboard profile visible on the reports page */
+.topbar-right .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    visibility: visible;
+    opacity: 1;
+}
+
+.topbar-right .user-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar-right .user-details strong,
+.topbar-right .user-details span {
+    display: block;
+}

@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อมูลส่วนตัว | RepairSystem</title>
+
+    <link rel="stylesheet" href="profile-user.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="brand.css">
+</head>
+<body>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><img src="logo.svg" alt="RepairSystem"></div>
+            <div class="brand-text">
+                <h2>Repair<span>System</span></h2>
+                <p>COMPUTER REPAIR SYSTEM</p>
+            </div>
+        </div>
+
+        <div class="sidebar-label">เมนูหลัก</div>
+
+        <nav class="nav-menu">
+            <a href="home-user.html" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                <span>หน้าแรก</span>
+            </a>
+            <a href="request-user.html" class="nav-link">
+                <i class="fa-solid fa-file-circle-plus"></i>
+                <span>แจ้งซ่อม</span>
+            </a>
+            <a href="tracking-user.html" class="nav-link">
+                <i class="fa-solid fa-list-check"></i>
+                <span>ติดตามสถานะ</span>
+            </a>
+            <a href="history-user.html" class="nav-link">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>ประวัติการแจ้งซ่อม</span>
+            </a>
+            <a href="profile-user.html" class="nav-link active">
+                <i class="fa-solid fa-user"></i>
+                <span>ข้อมูลส่วนตัว</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon"><i class="fa-solid fa-headset"></i></div>
+                <h4>ต้องการความช่วยเหลือ?</h4>
+                <p>หากพบปัญหาการใช้งาน สามารถติดต่อเจ้าหน้าที่ได้</p>
+            </div>
+
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>ออกจากระบบ</span>
+            </button>
+
+            <div class="sidebar-footer">© 2026 RepairSystem</div>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h1>ข้อมูลส่วนตัว</h1>
+                    <p>จัดการข้อมูลบัญชีและความปลอดภัยของคุณ</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="top-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate"></span>
+                </div>
+                <div class="top-divider"></div>
+                <div class="user-profile">
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                    <div class="user-meta">
+                        <strong id="headerName">ผู้ใช้งาน</strong>
+                        <span>ครู / อาจารย์</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <span class="eyebrow"><i class="fa-solid fa-user-gear"></i> ACCOUNT SETTINGS</span>
+                    <h2>จัดการข้อมูลส่วนตัว</h2>
+                    <p>คุณสามารถตรวจสอบและแก้ไขข้อมูลบัญชีของคุณได้จากหน้านี้</p>
+                </div>
+                <div class="banner-icon">
+                    <i class="fa-solid fa-id-card-clip"></i>
+                </div>
+            </div>
+
+            <div class="profile-layout">
+
+                <!-- Profile summary -->
+                <section class="profile-card">
+                    <div class="profile-cover">
+                        <div class="cover-decoration"></div>
+                    </div>
+
+                    <div class="profile-summary">
+                        <div class="profile-avatar" id="profileAvatar">U</div>
+                        <h2 id="profileName">ชื่อผู้ใช้งาน</h2>
+                        <p id="profileEmail">email@example.com</p>
+                        <span class="role-badge">
+                            <i class="fa-solid fa-user"></i>
+                            ผู้ใช้งานทั่วไป
+                        </span>
+                    </div>
+
+                    <div class="profile-divider"></div>
+
+                    <div class="profile-info-list">
+                        <div class="profile-info-item">
+                            <div class="info-icon"><i class="fa-solid fa-at"></i></div>
+                            <div>
+                                <small>ชื่อผู้ใช้</small>
+                                <strong id="profileUsername">-</strong>
+                            </div>
+                        </div>
+                        <div class="profile-info-item">
+                            <div class="info-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                            <div>
+                                <small>สถานะบัญชี</small>
+                                <strong class="account-active">ใช้งานอยู่</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-tip">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <p>โปรดตรวจสอบข้อมูลให้ถูกต้อง เพื่อให้เจ้าหน้าที่สามารถติดต่อกลับได้</p>
+                    </div>
+                </section>
+
+                <!-- Right content -->
+                <div class="settings-column">
+
+                    <!-- Personal information -->
+                    <section class="content-card">
+                        <div class="card-heading">
+                            <div class="heading-icon"><i class="fa-regular fa-address-card"></i></div>
+                            <div>
+                                <h3>ข้อมูลทั่วไป</h3>
+                                <p>แก้ไขข้อมูลส่วนตัวของคุณ</p>
+                            </div>
+                        </div>
+
+                        <form id="profileForm">
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label for="fullname">ชื่อ - นามสกุล <span>*</span></label>
+                                    <div class="input-wrap">
+                                        <i class="fa-regular fa-user"></i>
+                                        <input type="text" id="fullname" placeholder="กรอกชื่อและนามสกุล" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="username">ชื่อผู้ใช้</label>
+                                    <div class="input-wrap disabled">
+                                        <i class="fa-solid fa-at"></i>
+                                        <input type="text" id="username" disabled>
+                                    </div>
+                                    <small class="field-note">ไม่สามารถแก้ไขชื่อผู้ใช้ได้</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="phone">เบอร์โทรศัพท์</label>
+                                    <div class="input-wrap">
+                                        <i class="fa-solid fa-phone"></i>
+                                        <input type="tel" id="phone" placeholder="กรอกเบอร์โทรศัพท์" maxlength="10">
+                                    </div>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label for="email">อีเมล</label>
+                                    <div class="input-wrap">
+                                        <i class="fa-regular fa-envelope"></i>
+                                        <input type="email" id="email" placeholder="example@email.com">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-reset" id="resetProfile">
+                                    <i class="fa-solid fa-rotate-left"></i> ยกเลิก
+                                </button>
+                                <button type="submit" class="btn-primary">
+                                    <i class="fa-solid fa-floppy-disk"></i> บันทึกข้อมูล
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Password -->
+                    <section class="content-card password-card">
+                        <div class="card-heading">
+                            <div class="heading-icon purple"><i class="fa-solid fa-lock"></i></div>
+                            <div>
+                                <h3>เปลี่ยนรหัสผ่าน</h3>
+                                <p>ตั้งรหัสผ่านใหม่เพื่อรักษาความปลอดภัยของบัญชี</p>
+                            </div>
+                        </div>
+
+                        <form id="passwordForm">
+                            <div class="form-group">
+                                <label for="currentPassword">รหัสผ่านปัจจุบัน <span>*</span></label>
+                                <div class="input-wrap password-wrap">
+                                    <i class="fa-solid fa-lock"></i>
+                                    <input type="password" id="currentPassword" placeholder="กรอกรหัสผ่านปัจจุบัน" required>
+                                    <button type="button" class="toggle-password" data-target="currentPassword">
+                                        <i class="fa-regular fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="newPassword">รหัสผ่านใหม่ <span>*</span></label>
+                                    <div class="input-wrap password-wrap">
+                                        <i class="fa-solid fa-key"></i>
+                                        <input type="password" id="newPassword" placeholder="อย่างน้อย 6 ตัวอักษร" required minlength="6">
+                                        <button type="button" class="toggle-password" data-target="newPassword">
+                                            <i class="fa-regular fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="confirmPassword">ยืนยันรหัสผ่านใหม่ <span>*</span></label>
+                                    <div class="input-wrap password-wrap">
+                                        <i class="fa-solid fa-check"></i>
+                                        <input type="password" id="confirmPassword" placeholder="กรอกรหัสผ่านอีกครั้ง" required minlength="6">
+                                        <button type="button" class="toggle-password" data-target="confirmPassword">
+                                            <i class="fa-regular fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="password-hint">
+                                <i class="fa-solid fa-circle-info"></i>
+                                รหัสผ่านใหม่ต้องมีความยาวอย่างน้อย 6 ตัวอักษร
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">
+                                    <i class="fa-solid fa-shield-halved"></i> เปลี่ยนรหัสผ่าน
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+
+                </div>
+            </div>
+
+            <footer class="page-footer">
+                <span>© 2026 RepairSystem - Computer Repair System</span>
+                <span>Chonburi Technical College</span>
+            </footer>
+
+        </section>
+    </main>
+
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMessage">บันทึกข้อมูลสำเร็จ</span>
+    </div>
+
+    <script src="session-tab.js"></script>
+    <script src="notifications-shared.js" defer></script>
+    
+    <script src="profile-user.js"></script>
+<script src="role-profile-date.js"></script>
+</body>
+</html>

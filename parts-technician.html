@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เบิกอะไหล่ | Technician - RepairSystem</title>
+
+    <!-- CSS หลัก ใช้รูปแบบเดียวกับ Dashboard -->
+    <link rel="stylesheet" href="dashboard-technician.css">
+    <link rel="stylesheet" href="parts-technician.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="brand.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="logo.svg" alt="RepairSystem">
+            </div>
+            <div class="brand-text">
+                <h2>Repair<span>System</span></h2>
+                <small>Computer Repair Management</small>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <a href="dashboard-technician.html" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="jobs-technician.html" class="nav-link">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>งานซ่อมที่ได้รับมอบหมาย</span>
+                <span class="nav-count" id="sidebarJobCount">0</span>
+            </a>
+
+            <a href="repair-detail-technician.html" class="nav-link">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <span>รายละเอียดงานซ่อม</span>
+            </a>
+
+            <div class="nav-label">MANAGEMENT</div>
+
+            <a href="parts-technician.html" class="nav-link active">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>เบิกอะไหล่</span>
+            </a>
+
+            <a href="tracking-technician.html" class="nav-link">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>อัปเดตสถานะงานซ่อม</span>
+            </a>
+
+            <a href="history-technician.html" class="nav-link">
+                <i class="fa-solid fa-file-circle-check"></i>
+                <span>ประวัติการซ่อม</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-help">
+                <div class="help-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <div class="help-text">
+                    <strong>ต้องการความช่วยเหลือ?</strong>
+                    <span>ติดต่อผู้ดูแลระบบ</span>
+                </div>
+            </div>
+
+            <a href="profile-technician.html" class="bottom-link">
+                <i class="fa-regular fa-user"></i>
+                <span>ข้อมูลส่วนตัว</span>
+            </a>
+
+            <a href="#" id="logoutBtn" class="bottom-link logout">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>ออกจากระบบ</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="page-heading">
+                    <h1>เบิกอะไหล่</h1>
+                    <p>Parts Withdrawal Management</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="top-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate">-</span>
+                </div>
+
+                <div class="top-profile">
+                    <div class="profile-avatar" id="userAvatar">T</div>
+                    <div class="profile-info">
+                        <strong id="staffName">ช่างเทคนิค</strong>
+                        <span>ช่างเทคนิค</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down profile-arrow"></i>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- CONTENT -->
+        <div class="content">
+
+            <!-- WELCOME -->
+            <section class="parts-welcome">
+
+                <div class="parts-welcome-text">
+
+                    <div class="welcome-tag">
+                        <i class="fa-solid fa-box-open"></i>
+                        PARTS MANAGEMENT
+                    </div>
+
+                    <h2>จัดการเบิกอะไหล่</h2>
+
+                    <p>
+                        ตรวจสอบอะไหล่คงเหลือและเบิกอุปกรณ์ที่จำเป็น
+                        สำหรับการดำเนินงานซ่อมคอมพิวเตอร์ของคุณ
+                    </p>
+
+                    <div class="welcome-date">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        ระบบจัดการเบิกอะไหล่สำหรับช่างเทคนิค
+                    </div>
+
+                </div>
+
+                <div class="parts-welcome-art">
+                    <div class="parts-circle circle-one"></div>
+                    <div class="parts-circle circle-two"></div>
+                    <div class="parts-main-icon">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
+                    <div class="parts-small-icon">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                        </div>
+                        <span class="stat-label">อะไหล่ทั้งหมด</span>
+                    </div>
+                    <div class="stat-number" id="totalParts">0</div>
+                    <div class="stat-description">รายการอะไหล่ในคลัง</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-box"></i>
+                        </div>
+                        <span class="stat-label">จำนวนคงเหลือ</span>
+                    </div>
+                    <div class="stat-number" id="totalStock">0</div>
+                    <div class="stat-description">จำนวนอะไหล่ทั้งหมดในคลัง</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                        </div>
+                        <span class="stat-label">รายการเบิกของฉัน</span>
+                    </div>
+                    <div class="stat-number" id="myWithdrawals">0</div>
+                    <div class="stat-description">รายการที่เคยเบิกทั้งหมด</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <span class="stat-label">อะไหล่ใกล้หมด</span>
+                    </div>
+                    <div class="stat-number" id="lowStock">0</div>
+                    <div class="stat-description">รายการที่มีจำนวนคงเหลือน้อย</div>
+                </div>
+
+            </section>
+
+            <!-- PARTS INVENTORY -->
+            <section class="panel parts-inventory-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>รายการอะไหล่ในคลัง</h3>
+                        <p>ตรวจสอบรายการและจำนวนอะไหล่ที่สามารถเบิกได้</p>
+                    </div>
+
+                    <div class="inventory-count">
+                        <i class="fa-solid fa-box"></i>
+                        <span id="inventoryCount">0 รายการ</span>
+                    </div>
+                </div>
+
+                <div class="parts-toolbar">
+
+                    <div class="parts-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchParts"
+                            placeholder="ค้นหาชื่ออะไหล่ หรือรหัสอะไหล่...">
+                    </div>
+
+                    <select id="categoryFilter" class="parts-filter">
+                        <option value="">ทุกหมวดหมู่</option>
+                        <option value="อุปกรณ์คอมพิวเตอร์">อุปกรณ์คอมพิวเตอร์</option>
+                        <option value="เครือข่าย">เครือข่าย</option>
+                        <option value="ต่อพ่วง">อุปกรณ์ต่อพ่วง</option>
+                        <option value="อื่น ๆ">อื่น ๆ</option>
+                    </select>
+
+                    <select id="stockFilter" class="parts-filter">
+                        <option value="">ทุกสถานะ</option>
+                        <option value="available">มีสินค้า</option>
+                        <option value="low">ใกล้หมด</option>
+                        <option value="out">หมดสต็อก</option>
+                    </select>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table class="data-table parts-table">
+                        <thead>
+                            <tr>
+                                <th>รูป</th>
+                                <th>รหัสอะไหล่</th>
+                                <th>รายการอะไหล่</th>
+                                <th>หมวดหมู่</th>
+                                <th>จำนวนคงเหลือ</th>
+                                <th>สถานะ</th>
+                                <th>ดำเนินการ</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="partsTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-cell">
+                                    กำลังโหลดข้อมูล...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <div class="parts-empty" id="partsEmpty" hidden>
+                    <i class="fa-solid fa-box-open"></i>
+                    <strong>ไม่พบรายการอะไหล่</strong>
+                    <span>ลองเปลี่ยนคำค้นหาหรือตัวกรอง</span>
+                </div>
+
+            </section>
+
+            <!-- LOW STOCK -->
+            <section class="panel low-stock-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>อะไหล่ที่ควรตรวจสอบ</h3>
+                        <p>รายการอะไหล่ที่ใกล้หมดหรือหมดสต็อก</p>
+                    </div>
+
+                    <div class="heading-icon warning-icon">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                </div>
+
+                <div class="low-stock-list" id="lowStockList">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-box-open"></i>
+                        <p>กำลังโหลดข้อมูล...</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- WITHDRAWAL HISTORY -->
+            <section class="panel withdrawal-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>ประวัติการเบิกอะไหล่</h3>
+                        <p>รายการอะไหล่ที่คุณเคยเบิกสำหรับงานซ่อม</p>
+                    </div>
+
+                    <div class="heading-icon">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table class="data-table withdrawal-table">
+                        <thead>
+                            <tr>
+                                <th>วันที่เบิก</th>
+                                <th>รหัสงานซ่อม</th>
+                                <th>รายการอะไหล่</th>
+                                <th>จำนวนที่เบิก</th>
+                                <th>ผู้เบิก</th>
+                                <th>สถานะ</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="withdrawalTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-cell">
+                                    กำลังโหลดข้อมูล...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <span>© 2026 RepairSystem - Computer Repair Management System</span>
+                <span>Chonburi Technical College</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- WITHDRAW MODAL -->
+<div class="modal-overlay" id="withdrawModal">
+
+    <div class="withdraw-modal">
+
+        <div class="modal-header">
+            <div>
+                <h3><i class="fa-solid fa-box-open"></i> เบิกอะไหล่</h3>
+                <p>กรอกข้อมูลเพื่อดำเนินการเบิกอะไหล่</p>
+            </div>
+
+            <button type="button" class="modal-close" id="closeModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="withdrawForm">
+
+            <input type="hidden" id="selectedPartId">
+
+            <div class="selected-part-card">
+                <div class="selected-part-icon" id="selectedPartImage" style="width:auto;height:auto;background:none;">
+                    <i class="fa-solid fa-box"></i>
+                </div>
+
+                <div>
+                    <strong id="selectedPartName">-</strong>
+                    <span>รหัสอะไหล่: <b id="selectedPartCode">-</b></span>
+                    <span>จำนวนคงเหลือ: <b id="selectedPartStock">0</b></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="repairJob">งานซ่อมที่เกี่ยวข้อง <span>*</span></label>
+                <select id="repairJob" required>
+                    <option value="">เลือกงานซ่อม</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="withdrawQuantity">จำนวนที่ต้องการเบิก <span>*</span></label>
+                <input type="number" id="withdrawQuantity"
+                    min="1" step="1" placeholder="ระบุจำนวน" required>
+                <small id="quantityHint">ระบุจำนวนอะไหล่ที่ต้องการเบิก</small>
+            </div>
+
+            <div class="form-group">
+                <label for="withdrawReason">หมายเหตุ</label>
+                <textarea id="withdrawReason" rows="3"
+                    placeholder="รายละเอียดเพิ่มเติม (ถ้ามี)"></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" id="cancelWithdraw">
+                    ยกเลิก
+                </button>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fa-solid fa-check"></i>
+                    ยืนยันการเบิก
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- NOTIFICATION -->
+<div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMessage">ดำเนินการสำเร็จ</span>
+</div>
+
+<script src="session-tab.js"></script>
+    <script src="notifications-shared.js" defer></script>
+    
+<script src="tech-resolver.js"></script>
+
+<script src="parts-shared.js"></script>
+<script src="parts-technician.js"></script>
+
+<script src="role-profile-date.js"></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>สมัครสมาชิก | RepairSystem</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="register.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="brand.css">
+</head>
+
+<body>
+
+<main class="register-page">
+
+    <section class="register-container">
+
+        <!-- =========================
+             ฝั่งซ้าย
+        ========================== -->
+
+        <div class="rb-panel">
+
+            <div class="rb-brand">
+
+                <div class="rb-brand-icon">
+                    <img src="logo.svg" alt="RepairSystem">
+                </div>
+
+                <span>RepairSystem</span>
+
+            </div>
+
+
+            <div class="rb-main">
+
+                <div class="rb-tag">
+                    WELCOME TO OUR SYSTEM
+                </div>
+
+                <h1 class="rb-title">
+                    Smart Repair<br>
+                    Management
+                </h1>
+
+                <p class="rb-desc">
+                    ระบบแจ้งซ่อมและติดตามสถานะงานซ่อมคอมพิวเตอร์
+                    วิทยาลัยเทคนิคชลบุรี
+                </p>
+
+
+                <div class="rb-list">
+
+                    <div class="rb-item">
+                        <span class="rb-check">✓</span>
+                        <span>แจ้งซ่อมออนไลน์</span>
+                    </div>
+
+                    <div class="rb-item">
+                        <span class="rb-check">✓</span>
+                        <span>ติดตามสถานะงานซ่อม</span>
+                    </div>
+
+                    <div class="rb-item">
+                        <span class="rb-check">✓</span>
+                        <span>ตรวจสอบประวัติการซ่อม</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="rb-foot">
+                COMPUTER REPAIR MANAGEMENT SYSTEM
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             ฝั่งขวา
+        ========================== -->
+
+        <div class="register-content">
+
+            <div class="register-header">
+
+                <div class="header-label">
+                    CREATE ACCOUNT
+                </div>
+
+                <h2>
+                    สร้างบัญชีผู้ใช้งาน
+                </h2>
+
+                <p>
+                    กรุณากรอกข้อมูลเพื่อสมัครสมาชิก
+                </p>
+
+            </div>
+
+
+            <!-- =========================
+                 FORM
+            ========================== -->
+
+            <form id="registerForm">
+
+                <!-- ชื่อ -->
+                <div class="form-group">
+
+                    <label for="displayName">
+                        ชื่อที่ใช้แสดง
+                    </label>
+
+                    <input
+                        type="text"
+                        id="displayName"
+                        placeholder="กรอกชื่อของคุณ"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- ประเภท -->
+                <div class="form-group">
+
+                    <label for="userType">
+                        ประเภทผู้ใช้งาน
+                    </label>
+
+                    <select id="userType" required>
+
+                        <option value="">
+                            -- เลือกประเภทผู้ใช้งาน --
+                        </option>
+
+                        <option value="student">
+                            นักเรียน / นักศึกษา
+                        </option>
+
+                        <option value="teacher">
+                            ครู / บุคลากร
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- เบอร์ -->
+                <div class="form-group">
+
+                    <label for="phone">
+                        เบอร์โทรศัพท์
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        maxlength="10"
+                        placeholder="กรอกเบอร์โทรศัพท์"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Username -->
+                <div class="form-group">
+
+                    <label for="username">
+                        ชื่อผู้ใช้งาน
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="ตั้งชื่อผู้ใช้งาน"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Password -->
+                <div class="form-group">
+
+                    <label for="password">
+                        รหัสผ่าน
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="อย่างน้อย 4 ตัวอักษร"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Confirm Password -->
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+                        ยืนยันรหัสผ่าน
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="กรอกรหัสผ่านอีกครั้ง"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- ปุ่ม -->
+                <button
+                    type="submit"
+                    class="register-button"
+                >
+                    สมัครสมาชิก
+                    <span>→</span>
+                </button>
+
+
+                <p
+                    id="message"
+                    class="form-message"
+                ></p>
+
+            </form>
+
+
+            <!-- Login -->
+            <div class="register-footer">
+
+                มีบัญชีอยู่แล้ว?
+
+                <a href="./login.html">
+                    เข้าสู่ระบบ
+                </a>
+
+            </div>
+
+
+            <div class="register-note">
+                © 2026 RepairSystem | Chonburi Technical College
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================
+     เรียก JavaScript
+========================== -->
+
+<script src="session-tab.js"></script>
+<script src="register.js"></script>
+
+</body>
+</html>

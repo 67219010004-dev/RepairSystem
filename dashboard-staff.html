@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard | RepairSystem</title>
+
+    <link rel="stylesheet" href="dashboard-staff.css">
+    <script src="session-tab.js"></script>
+    <script src="data-migration.js"></script>
+    <script src="notifications-shared.js" defer></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="brand.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="logo.svg" alt="RepairSystem">
+            </div>
+            <div class="brand-text">
+                <h2>Repair<span>System</span></h2>
+                <small>Computer Repair Management</small>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <a href="dashboard-staff.html" class="nav-link active">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="repairs-staff.html" class="nav-link">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>รายการแจ้งซ่อม</span>
+            </a>
+
+            <a href="requests-staff.html" class="nav-link">
+                <i class="fa-solid fa-inbox"></i>
+                <span>คำขอแจ้งซ่อมใหม่</span>
+                <span class="nav-count" id="requestCount">0</span>
+            </a>
+
+            <a href="assignments-staff.html" class="nav-link">
+                <i class="fa-solid fa-user-gear"></i>
+                <span>มอบหมายงานช่าง</span>
+            </a>
+
+            <div class="nav-label">MANAGEMENT</div>
+
+            <a href="equipment-staff.html" class="nav-link">
+                <i class="fa-solid fa-computer"></i>
+                <span>ข้อมูลอุปกรณ์</span>
+            </a>
+
+            <a href="parts-staff.html" class="nav-link">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>จัดการอะไหล่</span>
+            </a>
+
+            <a href="tracking-staff.html" class="nav-link">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                <span>ติดตามงานซ่อม</span>
+            </a>
+
+            <a href="reports-staff.html" class="nav-link">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>รายงาน</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help">
+                <div class="help-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <div>
+                    <strong>ต้องการความช่วยเหลือ?</strong>
+                    <small>ติดต่อผู้ดูแลระบบ</small>
+                </div>
+            </div>
+
+            <a href="#" id="profileBtn" class="bottom-link">
+                <i class="fa-regular fa-user"></i>
+                ข้อมูลส่วนตัว
+            </a>
+
+            <a href="#" id="logoutBtn" class="bottom-link logout">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                ออกจากระบบ
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2>ภาพรวมระบบ</h2>
+                    <p>Dashboard / ภาพรวมการทำงาน</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="date-display">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate">-</span>
+                </div>
+
+                <div class="top-divider"></div>
+
+                <div class="user-profile">
+                    <div class="user-avatar" id="userAvatar">S</div>
+                    <div class="user-details">
+                        <strong id="staffName">Staff</strong>
+                        <span>เจ้าหน้าที่พนักงาน</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down profile-arrow"></i>
+                </div>
+
+            </div>
+        </header>
+
+        <div class="content">
+
+            <!-- Welcome -->
+            <section class="welcome-section">
+                <div class="welcome-text">
+                    <span class="welcome-tag">
+                        <i class="fa-solid fa-circle-check"></i>
+                        STAFF WORKSPACE
+                    </span>
+                    <h1>สวัสดี, <span id="welcomeName">เจ้าหน้าที่</span> 👋</h1>
+                    <p>ยินดีต้อนรับเข้าสู่ระบบจัดการงานแจ้งซ่อม
+                        ตรวจสอบและติดตามงานได้จากที่นี่</p>
+                </div>
+
+                <div class="welcome-art">
+                    <div class="art-circle circle-one"></div>
+                    <div class="art-circle circle-two"></div>
+                    <i class="fa-solid fa-laptop-medical"></i>
+                    <i class="fa-solid fa-screwdriver-wrench small-tool"></i>
+                </div>
+            </section>
+
+            <!-- Stats -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon icon-blue">
+                            <i class="fa-solid fa-clipboard-list"></i>
+                        </div>
+                        <span class="stat-label">งานทั้งหมด</span>
+                    </div>
+                    <h2 id="totalJobs">0</h2>
+                    <div class="stat-bottom">
+                        <span>รายการแจ้งซ่อมทั้งหมด</span>
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon icon-orange">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <span class="stat-label">รอตรวจสอบ</span>
+                    </div>
+                    <h2 id="pendingJobs">0</h2>
+                    <div class="stat-bottom">
+                        <span>งานที่รอพนักงานตรวจสอบ</span>
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon icon-purple">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <span class="stat-label">กำลังดำเนินการ</span>
+                    </div>
+                    <h2 id="workingJobs">0</h2>
+                    <div class="stat-bottom">
+                        <span>งานที่อยู่ระหว่างดำเนินการ</span>
+                        <i class="fa-solid fa-rotate"></i>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon icon-green">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <span class="stat-label">ซ่อมเสร็จแล้ว</span>
+                    </div>
+                    <h2 id="completedJobs">0</h2>
+                    <div class="stat-bottom">
+                        <span>งานที่ซ่อมเสร็จเรียบร้อย</span>
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Quick actions -->
+            <section class="section-block">
+
+                <div class="section-title">
+                    <div>
+                        <h3>เมนูดำเนินงาน</h3>
+                        <p>เลือกเมนูที่ต้องการดำเนินการ</p>
+                    </div>
+                </div>
+
+                <div class="action-grid">
+
+                    <a href="requests-staff.html" class="action-card">
+                        <div class="action-icon action-orange">
+                            <i class="fa-solid fa-inbox"></i>
+                        </div>
+                        <div class="action-info">
+                            <strong>ตรวจสอบคำขอใหม่</strong>
+                            <small>ตรวจสอบคำขอแจ้งซ่อม</small>
+                        </div>
+                        <i class="fa-solid fa-arrow-right action-arrow"></i>
+                    </a>
+
+                    <a href="assignments-staff.html" class="action-card">
+                        <div class="action-icon action-blue">
+                            <i class="fa-solid fa-user-gear"></i>
+                        </div>
+                        <div class="action-info">
+                            <strong>มอบหมายงานช่าง</strong>
+                            <small>เลือกช่างผู้รับผิดชอบ</small>
+                        </div>
+                        <i class="fa-solid fa-arrow-right action-arrow"></i>
+                    </a>
+                    
+                    <a href="tracking-staff.html" class="action-card">
+                        <div class="action-icon action-green">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        </div>
+                        <div class="action-info">
+                            <strong>ติดตามงานซ่อม</strong>
+                            <small>ตรวจสอบความคืบหน้าของงาน</small>
+                        </div>
+                        <i class="fa-solid fa-arrow-right action-arrow"></i>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- Dashboard Content -->
+            <section class="dashboard-grid">
+
+                <!-- Recent jobs -->
+                <div class="panel recent-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>รายการแจ้งซ่อมล่าสุด</h3>
+                            <p>ข้อมูลรายการแจ้งซ่อมภายในระบบ</p>
+                        </div>
+                        <a href="repairs-staff.html" class="view-all">
+                            ดูทั้งหมด <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>รหัสงาน</th>
+                                    <th>อุปกรณ์</th>
+                                    <th>ผู้แจ้งซ่อม</th>
+                                    <th>สถานะ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentJobs">
+                                <tr>
+                                    <td colspan="4" class="empty-state">
+                                        ยังไม่มีข้อมูลการแจ้งซ่อม
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                <!-- Chart -->
+                <div class="panel chart-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>สถานะงานซ่อม</h3>
+                            <p>สรุปภาพรวมงานทั้งหมด</p>
+                        </div>
+                        <div class="chart-menu">
+                            <i class="fa-solid fa-ellipsis"></i>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+
+                    <div class="chart-summary">
+                        <div>
+                            <span class="dot dot-orange"></span>
+                            รอตรวจสอบ
+                        </div>
+                        <div>
+                            <span class="dot dot-purple"></span>
+                            กำลังดำเนินการ
+                        </div>
+                        <div>
+                            <span class="dot dot-green"></span>
+                            เสร็จสิ้น
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                <span>© 2026 RepairSystem</span>
+                <span>Computer Repair Management System</span>
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+<script src="parts-shared.js"></script>
+<script src="dashboard-staff.js"></script>
+<script src="parts-widgets.js"></script>
+<script src="role-profile-date.js"></script>
+</body>
+</html>

@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แจ้งซ่อม | RepairSystem</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="request-student.css">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="brand.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="logo.svg" alt="RepairSystem">
+            </div>
+            <div class="brand-text">
+                <h2>Repair<span>System</span></h2>
+                <p>COMPUTER REPAIR SYSTEM</p>
+            </div>
+        </div>
+
+        <div class="sidebar-label">เมนูหลัก</div>
+
+        <nav class="nav-menu">
+            <a href="home-student.html" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                <span>หน้าแรก</span>
+            </a>
+
+            <a href="request-student.html" class="nav-link active">
+                <i class="fa-solid fa-file-circle-plus"></i>
+                <span>แจ้งซ่อม</span>
+            </a>
+
+            <a href="tracking-student.html" class="nav-link">
+                <i class="fa-solid fa-list-check"></i>
+                <span>ติดตามสถานะ</span>
+            </a>
+
+            <a href="history-student.html" class="nav-link">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>ประวัติการแจ้งซ่อม</span>
+            </a>
+
+            <a href="profile-student.html" class="nav-link">
+                <i class="fa-solid fa-user"></i>
+                <span>ข้อมูลส่วนตัว</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <h4>ต้องการความช่วยเหลือ?</h4>
+                <p>ติดต่อเจ้าหน้าที่เพื่อสอบถามข้อมูลเพิ่มเติม</p>
+            </div>
+
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>ออกจากระบบ</span>
+            </button>
+
+            <div class="sidebar-footer">© 2026 RepairSystem</div>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h3>แจ้งซ่อมอุปกรณ์</h3>
+                    <p>กรอกข้อมูลเพื่อส่งคำขอแจ้งซ่อม</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="top-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate"></span>
+                </div>
+
+                <div class="top-divider"></div>
+
+                <div class="user-profile">
+                    <div class="avatar">
+                        <div class="avatar"><i class="fa-solid fa-user-graduate"></i></div>
+                    </div>
+                    <div class="user-meta">
+                        <strong id="headerName">ผู้ใช้งาน</strong>
+                        <span>นักเรียน / นักศึกษา</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-intro">
+                <div>
+                    <div class="breadcrumb">
+                        หน้าแรก
+                        <i class="fa-solid fa-chevron-right"></i>
+                        แจ้งซ่อม
+                    </div>
+                    <h1>แจ้งซ่อมอุปกรณ์</h1>
+                    <p>กรุณากรอกรายละเอียดอุปกรณ์และปัญหาที่พบให้ครบถ้วน</p>
+                </div>
+
+                <div class="intro-icon">
+                    <i class="fa-solid fa-file-circle-plus"></i>
+                </div>
+            </div>
+
+            <div class="notice-box">
+                <i class="fa-solid fa-circle-info"></i>
+                <div>
+                    <strong>คำแนะนำก่อนแจ้งซ่อม</strong>
+                    <p>โปรดตรวจสอบข้อมูลและอธิบายอาการเสียให้ชัดเจน เพื่อให้เจ้าหน้าที่สามารถดำเนินการได้อย่างรวดเร็ว</p>
+                </div>
+            </div>
+
+            <form id="repairForm">
+
+                <!-- ข้อมูลผู้แจ้ง -->
+                <section class="form-panel">
+                    <div class="panel-heading">
+                        <div class="heading-icon">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                        <div>
+                            <h2>ข้อมูลนักเรียน / นักศึกษา</h2>
+                            <p>ข้อมูลผู้ใช้งานที่ส่งคำขอแจ้งซ่อม</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>ชื่อ - นามสกุล</label>
+                            <input type="text" id="reporterName" placeholder="กรอกชื่อ - นามสกุล">
+                        </div>
+
+                        <div class="form-group">
+                            <label>ชื่อผู้ใช้งาน</label>
+                            <input type="text" id="reporterUsername" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label>รหัสนักเรียน / นักศึกษา</label>
+                            <input type="text" id="reporterName" placeholder="กรอกรหัสนักเรียน / นักศึกษา เลขท้าย 3 ตัว">
+                        </div>
+
+                        <div class="form-group">
+    <label for="department">แผนกวิชา <span class="required">*</span></label>
+
+    <select id="department" name="department" required>
+        <option value="">-- กรุณาเลือกแผนกวิชา --</option>
+        <option value="ช่างยนต์ และเครื่องกล">ช่างยนต์ และเครื่องกล</option>
+        <option value="ช่างกลโรงงาน และเทคนิคการผลิต">ช่างกลโรงงาน และเทคนิคการผลิต</option>
+        <option value="ช่างเชื่อมโลหะ และตรวจสอบทดสอบงานเชื่อม">ช่างเชื่อมโลหะ และตรวจสอบทดสอบงานเชื่อม</option>
+        <option value="ช่างไฟฟ้ากำลัง">ช่างไฟฟ้ากำลัง</option>
+        <option value="ช่างอิเล็กทรอนิกส์">ช่างอิเล็กทรอนิกส์</option>
+        <option value="ช่างเทคนิคคอมพิวเตอร์">ช่างเทคนิคคอมพิวเตอร์</option>
+        <option value="ช่างก่อสร้าง">ช่างก่อสร้าง</option>
+        <option value="ช่างเทคนิคสถาปัตยกรรม">ช่างเทคนิคสถาปัตยกรรม</option>
+        <option value="ช่างเทคโนโลยีสารสนเทศ">ช่างเทคโนโลยีสารสนเทศ</option>
+        <option value="ช่างเทคนิคควบคุม และซ่อมบำรุง">ช่างเทคนิคควบคุม และซ่อมบำรุง</option>
+        <option value="ระบบขนส่งทางราง">ระบบขนส่งทางราง</option>
+        <option value="ช่างเมคคาทรอนิกส์ และหุ่นยนต์">ช่างเมคคาทรอนิกส์ และหุ่นยนต์</option>
+        <option value="การจัดการโลจิสติกส์">การจัดการโลจิสติกส์</option>
+    </select>
+</div>
+
+                        <div class="form-group">
+                            <label>ระดับชั้น / ห้อง</label>
+                           <input type="text" id="studentClass" placeholder="กรอกระดับชั้น / ห้อง">
+                        </div>
+
+                        <div class="form-group">
+                            <label>อีเมล</label>
+                            <input type="email" id="reporterEmail" placeholder="กรอกอีเมล">
+                        </div>
+
+                        <div class="form-group">
+                            <label>เบอร์โทรศัพท์ <span class="required">*</span></label>
+                            <input type="tel" id="reporterPhone"
+                                placeholder="กรอกเบอร์โทรศัพท์"
+                                maxlength="10" required>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- ข้อมูลอุปกรณ์ -->
+                <section class="form-panel">
+                    <div class="panel-heading">
+                        <div class="heading-icon">
+                            <i class="fa-solid fa-computer"></i>
+                        </div>
+                        <div>
+                            <h2>ข้อมูลอุปกรณ์</h2>
+                            <p>ระบุอุปกรณ์ที่ต้องการแจ้งซ่อม</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>ประเภทอุปกรณ์ <span class="required">*</span></label>
+                            <select id="deviceType" required>
+                                <option value="">-- เลือกประเภทอุปกรณ์ --</option>
+                                <option value="คอมพิวเตอร์ตั้งโต๊ะ">คอมพิวเตอร์ตั้งโต๊ะ</option>
+                                <option value="คอมพิวเตอร์โน้ตบุ๊ก">คอมพิวเตอร์โน้ตบุ๊ก</option>
+                                <option value="เครื่องพิมพ์">เครื่องพิมพ์</option>
+                                <option value="จอภาพ">จอภาพ</option>
+                                <option value="อุปกรณ์เครือข่าย">อุปกรณ์เครือข่าย</option>
+                                <option value="อุปกรณ์ต่อพ่วง">อุปกรณ์ต่อพ่วง</option>
+                                <option value="อื่น ๆ">อื่น ๆ</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>ชื่ออุปกรณ์ / รุ่น</label>
+                            <input type="text" id="deviceName"
+                                placeholder="เช่น HP ProDesk 400 G7">
+                        </div>
+
+                        <div class="form-group">
+                            <label>หมายเลขครุภัณฑ์</label>
+                            <input type="text" id="assetNumber" placeholder="ถ้ามี">
+                        </div>
+
+                        <div class="form-group">
+                            <label>สถานที่ตั้งอุปกรณ์ <span class="required">*</span></label>
+                            <input type="text" id="location"
+                                placeholder="เช่น ห้องปฏิบัติการคอมพิวเตอร์ 1"
+                                required>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- รายละเอียดปัญหา -->
+                <section class="form-panel">
+                    <div class="panel-heading">
+                        <div class="heading-icon">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <div>
+                            <h2>รายละเอียดปัญหา</h2>
+                            <p>อธิบายอาการเสียหรือปัญหาที่พบ</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group full">
+                            <label>หัวข้อปัญหา <span class="required">*</span></label>
+                            <input type="text" id="problemTitle"
+                                placeholder="เช่น เปิดเครื่องไม่ติด / เครื่องพิมพ์ไม่ทำงาน"
+                                required>
+                        </div>
+
+                        <div class="form-group full">
+                            <label>รายละเอียดอาการเสีย <span class="required">*</span></label>
+                            <textarea id="problemDetail" rows="5"
+                                placeholder="อธิบายอาการเสีย วิธีที่ทดลองแก้ไขแล้ว หรือข้อความแจ้งเตือนที่พบ..."
+                                required></textarea>
+                        </div>
+
+                        <div class="form-group full">
+                            <label>ความเร่งด่วน</label>
+
+                            <div class="priority-options">
+                                <label class="priority-option">
+                                    <input type="radio" name="priority" value="ปกติ" checked>
+                                    <span>
+                                        <i class="fa-solid fa-circle" style="color:#22a06b"></i>
+                                        ปกติ
+                                    </span>
+                                </label>
+
+                                <label class="priority-option">
+                                    <input type="radio" name="priority" value="เร่งด่วน">
+                                    <span>
+                                        <i class="fa-solid fa-circle" style="color:#f0a23a"></i>
+                                        เร่งด่วน
+                                    </span>
+                                </label>
+
+                                <label class="priority-option">
+                                    <input type="radio" name="priority" value="เร่งด่วนมาก">
+                                    <span>
+                                        <i class="fa-solid fa-circle" style="color:#e34f4f"></i>
+                                        เร่งด่วนมาก
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group full">
+                            <label>
+                                รูปภาพประกอบปัญหา
+                                <span class="optional">(ไม่บังคับ)</span>
+                            </label>
+
+                            <label class="upload-box" for="problemImage">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <strong>คลิกเพื่อเลือกรูปภาพ</strong>
+                                <span>รองรับไฟล์ JPG, PNG ขนาดไม่เกิน 2 MB</span>
+                            </label>
+
+                            <input type="file" id="problemImage"
+                                accept="image/jpeg,image/png" hidden>
+
+                            <div id="imagePreview" class="image-preview"></div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <div class="form-actions">
+                    <button type="reset" class="reset-btn">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        ล้างข้อมูล
+                    </button>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        ส่งคำขอแจ้งซ่อม
+                    </button>
+                </div>
+
+            </form>
+
+            <footer class="page-footer">
+                <span>© 2026 RepairSystem - Computer Repair System</span>
+                <span>วิทยาลัยเทคนิคชลบุรี</span>
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<script src="session-tab.js"></script>
+    <script src="data-migration.js"></script>
+    <script src="notifications-shared.js" defer></script>
+    
+
+<script src="request-student.js"></script>
+<script src="role-profile-date.js"></script>
+</body>
+</html>

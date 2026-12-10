@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ประวัติการแจ้งซ่อม | RepairSystem</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="history-student.css">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="brand.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-logo"><img src="logo.svg" alt="RepairSystem"></div>
+            <div class="brand-text">
+                <h2>Repair<span>System</span></h2>
+                <p>COMPUTER REPAIR SYSTEM</p>
+            </div>
+        </div>
+
+        <div class="sidebar-label">เมนูหลัก</div>
+        <nav class="nav-menu">
+            <a href="home-student.html" class="nav-link">
+                <i class="fa-solid fa-house"></i><span>หน้าแรก</span>
+            </a>
+            <a href="request-student.html" class="nav-link">
+                <i class="fa-solid fa-file-circle-plus"></i><span>แจ้งซ่อม</span>
+            </a>
+            <a href="tracking-student.html" class="nav-link">
+                <i class="fa-solid fa-list-check"></i><span>ติดตามสถานะ</span>
+            </a>
+            <a href="history-student.html" class="nav-link active">
+                <i class="fa-solid fa-clock-rotate-left"></i><span>ประวัติการแจ้งซ่อม</span>
+            </a>
+            <a href="profile-student.html" class="nav-link">
+                <i class="fa-solid fa-user"></i><span>ข้อมูลส่วนตัว</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon"><i class="fa-solid fa-headset"></i></div>
+                <h4>ต้องการความช่วยเหลือ?</h4>
+                <p>ติดต่อเจ้าหน้าที่เพื่อสอบถามข้อมูลเพิ่มเติม</p>
+            </div>
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>ออกจากระบบ</span>
+            </button>
+            <div class="sidebar-footer">© 2026 RepairSystem</div>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h3>ประวัติการแจ้งซ่อม</h3>
+                    <p>ตรวจสอบรายการแจ้งซ่อมย้อนหลังของคุณ</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="top-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate"></span>
+                </div>
+                <div class="top-divider"></div>
+                <div class="user-profile">
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                    <div class="user-meta">
+                        <strong id="headerName">นักเรียน / นักศึกษา</strong>
+                        <span>นักเรียน / นักศึกษา</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-content">
+            <div class="page-intro">
+                <div>
+                    <div class="breadcrumb">
+                        หน้าแรก <i class="fa-solid fa-chevron-right"></i> ประวัติการแจ้งซ่อม
+                    </div>
+                    <h1>ประวัติการแจ้งซ่อม</h1>
+                    <p>ดูรายการแจ้งซ่อมที่ผ่านมาและตรวจสอบผลการดำเนินงานย้อนหลัง</p>
+                </div>
+                <div class="intro-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+            </div>
+
+            <div class="notice-box">
+                <i class="fa-solid fa-circle-info"></i>
+                <div>
+                    <strong>ประวัติการแจ้งซ่อมของคุณ</strong>
+                    <p>ระบบรวบรวมรายการแจ้งซ่อมทั้งหมดที่คุณเคยส่งคำขอ สามารถค้นหาและเลือกดูรายละเอียดแต่ละรายการได้</p>
+                </div>
+            </div>
+
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="summary-icon blue">
+                        <i class="fa-solid fa-folder-open"></i>
+                    </div>
+                    <div class="summary-info">
+                        <span>รายการทั้งหมด</span>
+                        <strong id="totalCount">0</strong>
+                        <small>คำขอแจ้งซ่อมทั้งหมด</small>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div class="summary-info">
+                        <span>ดำเนินการเสร็จสิ้น</span>
+                        <strong id="completedCount">0</strong>
+                        <small>รายการที่ส่งมอบแล้ว</small>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon red">
+                        <i class="fa-solid fa-ban"></i>
+                    </div>
+                    <div class="summary-info">
+                        <span>ไม่รับซ่อม</span>
+                        <strong id="rejectedCount">0</strong>
+                        <small>รายการที่ไม่ได้รับการซ่อม</small>
+                    </div>
+                </div>
+            </div>
+
+            <section class="history-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>รายการประวัติการแจ้งซ่อม</h2>
+                        <p>รายการแจ้งซ่อมทั้งหมดเรียงตามวันที่ล่าสุด</p>
+                    </div>
+                    <div class="panel-heading-icon">
+                        <i class="fa-solid fa-list"></i>
+                    </div>
+                </div>
+
+                <div class="filter-area">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput"
+                               placeholder="ค้นหาเลขที่แจ้งซ่อม อุปกรณ์ หรือปัญหา...">
+                    </div>
+
+                    <select id="statusFilter">
+                        <option value="all">ทุกสถานะ</option>
+                        <option value="รอดำเนินการ">รอดำเนินการ</option>
+                        <option value="รับเครื่องแล้ว">รับเครื่องแล้ว</option>
+                        <option value="กำลังตรวจสอบ">กำลังตรวจสอบ</option>
+                        <option value="รอลูกค้าอนุมัติ">รอลูกค้าอนุมัติ</option>
+                        <option value="กำลังซ่อม">กำลังซ่อม</option>
+                        <option value="รออะไหล่">รออะไหล่</option>
+                        <option value="ซ่อมเสร็จ">ซ่อมเสร็จ</option>
+                        <option value="ชำระเงินแล้ว">ชำระเงินแล้ว</option>
+                        <option value="ส่งมอบแล้ว">ส่งมอบแล้ว</option>
+                        <option value="ไม่รับซ่อม">ไม่รับซ่อม</option>
+                    </select>
+
+                    <select id="sortFilter">
+                        <option value="newest">วันที่ล่าสุด</option>
+                        <option value="oldest">วันที่เก่าสุด</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>เลขที่แจ้งซ่อม</th>
+                                <th>อุปกรณ์</th>
+                                <th>หัวข้อปัญหา</th>
+                                <th>วันที่แจ้ง</th>
+                                <th>ช่างผู้รับผิดชอบ</th>
+                                <th>สถานะ</th>
+                                <th>รายละเอียด</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <tr>
+                                <td colspan="7" class="loading-cell">กำลังโหลดข้อมูล...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    <span id="resultCount">แสดง 0 รายการ</span>
+                    <div class="pagination" id="pagination"></div>
+                </div>
+            </section>
+
+            <footer class="page-footer">
+                <span>© 2026 RepairSystem - Computer Repair System</span>
+                <span>วิทยาลัยเทคนิคชลบุรี</span>
+            </footer>
+        </section>
+    </main>
+</div>
+
+<div class="modal-overlay" id="detailModal">
+    <div class="detail-modal">
+        <div class="modal-header">
+            <div>
+                <h2>รายละเอียดประวัติการแจ้งซ่อม</h2>
+                <p>ข้อมูลคำขอแจ้งซ่อมย้อนหลัง</p>
+            </div>
+            <button class="modal-close" id="closeModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="modal-body">
+            <div class="modal-status-row">
+                <div>
+                    <span class="modal-label">เลขที่แจ้งซ่อม</span>
+                    <strong id="modalRepairId">-</strong>
+                </div>
+                <span class="status-badge" id="modalStatus">-</span>
+            </div>
+
+            <div class="modal-section">
+                <h3><i class="fa-solid fa-computer"></i> ข้อมูลอุปกรณ์</h3>
+                <div class="modal-grid">
+                    <div class="modal-field">
+                        <span>ประเภทอุปกรณ์</span>
+                        <strong id="modalDeviceType">-</strong>
+                    </div>
+                    <div class="modal-field">
+                        <span>ชื่ออุปกรณ์ / รุ่น</span>
+                        <strong id="modalDeviceName">-</strong>
+                    </div>
+                    <div class="modal-field">
+                        <span>หมายเลขครุภัณฑ์</span>
+                        <strong id="modalAsset">-</strong>
+                    </div>
+                    <div class="modal-field">
+                        <span>สถานที่ตั้ง</span>
+                        <strong id="modalLocation">-</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <h3><i class="fa-solid fa-triangle-exclamation"></i> รายละเอียดปัญหา</h3>
+                <div class="modal-field">
+                    <span>หัวข้อปัญหา</span>
+                    <strong id="modalProblemTitle">-</strong>
+                </div>
+                <div class="modal-field problem-detail">
+                    <span>รายละเอียดอาการเสีย</span>
+                    <p id="modalProblem">-</p>
+                </div>
+                <div class="modal-field">
+                    <span>ความเร่งด่วน</span>
+                    <strong id="modalPriority">-</strong>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <h3><i class="fa-solid fa-user-gear"></i> ข้อมูลการดำเนินงาน</h3>
+                <div class="modal-grid">
+                    <div class="modal-field">
+                        <span>วันที่แจ้งซ่อม</span>
+                        <strong id="modalDate">-</strong>
+                    </div>
+                    <div class="modal-field">
+                        <span>ช่างผู้รับผิดชอบ</span>
+                        <strong id="modalTechnician">-</strong>
+                    </div>
+                    <div class="modal-field">
+                        <span>อัปเดตล่าสุด</span>
+                        <strong id="modalUpdated">-</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-image-section" id="modalImageSection" hidden>
+                <h3><i class="fa-regular fa-image"></i> รูปภาพประกอบ</h3>
+                <img id="modalImage" alt="รูปภาพประกอบการแจ้งซ่อม">
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button class="close-btn" id="closeModalBottom">
+                <i class="fa-solid fa-xmark"></i> ปิดหน้าต่าง
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="session-tab.js"></script>
+    <script src="notifications-shared.js" defer></script>
+    
+<script src="history-student.js"></script>
+<script src="role-profile-date.js"></script>
+</body>
+</html>

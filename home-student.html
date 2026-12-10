@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าแรก | RepairSystem</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="home-student.css">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="brand.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-logo"><img src="logo.svg" alt="RepairSystem"></div>
+            <div class="brand-text">
+                <h2>Repair<span>System</span></h2>
+                <p>COMPUTER REPAIR SYSTEM</p>
+            </div>
+        </div>
+
+        <div class="sidebar-label">เมนูหลัก</div>
+
+        <nav class="nav-menu">
+            <a href="home-student.html" class="nav-link active">
+                <i class="fa-solid fa-house"></i><span>หน้าแรก</span>
+            </a>
+            <a href="request-student.html" class="nav-link">
+                <i class="fa-solid fa-file-circle-plus"></i><span>แจ้งซ่อม</span>
+            </a>
+            <a href="tracking-student.html" class="nav-link">
+                <i class="fa-solid fa-list-check"></i><span>ติดตามสถานะ</span>
+            </a>
+            <a href="history-student.html" class="nav-link">
+                <i class="fa-solid fa-clock-rotate-left"></i><span>ประวัติการแจ้งซ่อม</span>
+            </a>
+            <a href="profile-student.html" class="nav-link">
+                <i class="fa-solid fa-user"></i><span>ข้อมูลส่วนตัว</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon"><i class="fa-solid fa-headset"></i></div>
+                <h4>ต้องการความช่วยเหลือ?</h4>
+                <p>ติดต่อเจ้าหน้าที่เพื่อสอบถามข้อมูลเพิ่มเติม</p>
+            </div>
+
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>ออกจากระบบ</span>
+            </button>
+
+            <div class="sidebar-footer">© 2026 RepairSystem</div>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h3>หน้าแรก</h3>
+                    <p>ระบบแจ้งซ่อมและติดตามสถานะงานซ่อม</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="top-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate"></span>
+                </div>
+
+                <div class="top-divider"></div>
+
+                <div class="user-profile">
+                    <div class="avatar"><i class="fa-solid fa-user-graduate"></i></div>
+                    <div class="user-meta">
+                        <strong id="headerName">ผู้ใช้งาน</strong>
+                        <span>นักเรียน / นักศึกษา</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <section class="welcome-banner">
+                <div class="welcome-content">
+                    <div class="welcome-tag">
+                        <i class="fa-solid fa-sparkles"></i> STUDENT PORTAL
+                    </div>
+
+                    <h1>สวัสดี, <span id="welcomeName">ผู้ใช้งาน</span></h1>
+
+                    <p>ยินดีต้อนรับเข้าสู่ระบบแจ้งซ่อมคอมพิวเตอร์ วิทยาลัยเทคนิคชลบุรี</p>
+
+                    <a href="request-student.html" class="primary-btn">
+                        <i class="fa-solid fa-plus"></i> แจ้งซ่อมอุปกรณ์
+                    </a>
+                </div>
+
+                <div class="welcome-art">
+                    <div class="art-circle"></div>
+                    <div class="art-icon"><i class="fa-solid fa-laptop-medical"></i></div>
+                    <div class="floating-icon one"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                    <div class="floating-icon two"><i class="fa-solid fa-circle-check"></i></div>
+                </div>
+            </section>
+
+            <div class="section-heading">
+                <div>
+                    <h2>ภาพรวมการแจ้งซ่อม</h2>
+                    <p>สรุปรายการแจ้งซ่อมของคุณ</p>
+                </div>
+            </div>
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span>แจ้งซ่อมทั้งหมด</span>
+                        <h2 id="totalCount">0</h2>
+                        <small>รายการแจ้งซ่อมของคุณ</small>
+                    </div>
+                    <div class="stat-decoration"></div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-spinner"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span>กำลังดำเนินการ</span>
+                        <h2 id="processingCount">0</h2>
+                        <small>รายการที่อยู่ระหว่างดำเนินการ</small>
+                    </div>
+                    <div class="stat-decoration"></div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span>ซ่อมเสร็จแล้ว</span>
+                        <h2 id="completedCount">0</h2>
+                        <small>รายการที่ดำเนินการเสร็จสิ้น</small>
+                    </div>
+                    <div class="stat-decoration"></div>
+                </div>
+
+            </section>
+
+            <section class="service-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>บริการของระบบ</h2>
+                        <p>เลือกบริการที่คุณต้องการใช้งาน</p>
+                    </div>
+                </div>
+
+                <div class="service-grid">
+
+                    <a href="request-student.html" class="service-card">
+                        <div class="service-icon blue">
+                            <i class="fa-solid fa-file-circle-plus"></i>
+                        </div>
+                        <div class="service-text">
+                            <h3>แจ้งซ่อมอุปกรณ์</h3>
+                            <p>ส่งคำขอแจ้งซ่อมคอมพิวเตอร์และอุปกรณ์</p>
+                        </div>
+                        <i class="fa-solid fa-arrow-right service-arrow"></i>
+                    </a>
+
+                    <a href="tracking-student.html" class="service-card">
+                        <div class="service-icon purple">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        </div>
+                        <div class="service-text">
+                            <h3>ติดตามสถานะ</h3>
+                            <p>ตรวจสอบความคืบหน้าของงานซ่อม</p>
+                        </div>
+                        <i class="fa-solid fa-arrow-right service-arrow"></i>
+                    </a>
+
+                    <a href="history-student.html" class="service-card">
+                        <div class="service-icon green">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </div>
+                        <div class="service-text">
+                            <h3>ประวัติการแจ้งซ่อม</h3>
+                            <p>ดูรายการแจ้งซ่อมที่ผ่านมา</p>
+                        </div>
+                        <i class="fa-solid fa-arrow-right service-arrow"></i>
+                    </a>
+
+                </div>
+            </section>
+
+            <section class="panel recent-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>รายการแจ้งซ่อมล่าสุด</h2>
+                        <p>รายการแจ้งซ่อม 5 รายการล่าสุดของคุณ</p>
+                    </div>
+
+                    <a href="history-student.html" class="view-all">
+                        ดูทั้งหมด <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>เลขที่งาน</th>
+                                <th>อุปกรณ์</th>
+                                <th>วันที่แจ้ง</th>
+                                <th>สถานะ</th>
+                                <th>รายละเอียด</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentRepairTable">
+                            <tr>
+                                <td colspan="5" class="empty-message">
+                                    <i class="fa-solid fa-folder-open"></i>
+                                    <p>ยังไม่มีรายการแจ้งซ่อม</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer class="page-footer">
+                <span>© 2026 RepairSystem - Computer Repair System</span>
+                <span>วิทยาลัยเทคนิคชลบุรี</span>
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<script src="session-tab.js"></script>
+    <script src="notifications-shared.js" defer></script>
+    
+<script src="home-student.js"></script>
+<script src="role-profile-date.js"></script>
+</body>
+</html>

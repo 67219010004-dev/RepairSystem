@@ -1,0 +1,22 @@
+/* RepairSystem 2.0 - Staff topbar (date + profile) identical to "dashboard staff" on every staff page */
+.topbar { height: 78px; padding: 0 32px; background: #fff; border-bottom: 1px solid #edf0f5; display: flex; align-items: center; justify-content: space-between; }
+.topbar .topbar-right { display: flex; align-items: center; gap: 20px; }
+.topbar .topbar-right .date-display { display: flex; align-items: center; gap: 8px; padding: 0; border: 0; border-radius: 0; background: none; color: #77869c; font-size: 11px; }
+.topbar .topbar-right .date-display i { color: #2563eb; }
+.topbar .topbar-right .top-divider { height: 32px; width: 1px; background: #edf0f5; }
+.topbar .topbar-right .user-profile { display: flex; align-items: center; gap: 10px; visibility: visible; opacity: 1; }
+.topbar .topbar-right .user-avatar { width: 38px; height: 38px; display: grid; place-items: center; background: #e7efff; color: #2868c8; font-size: 16px; font-weight: 600; border-radius: 50%; }
+.topbar .topbar-right .user-details { display: block; }
+.topbar .topbar-right .user-details strong,
+.topbar .topbar-right .user-details span { display: block; }
+.topbar .topbar-right .user-details strong { font-size: 12px; font-weight: 700; color: #24334b; }
+.topbar .topbar-right .user-details span { font-size: 10px; font-weight: 400; color: #8a97aa; margin-top: 2px; }
+.topbar .topbar-right .profile-arrow { color: #9aa6b6; font-size: 10px; }
+@media (max-width: 1100px) { .topbar { padding: 0 20px; } }
+@media (max-width: 600px) {
+    .topbar { height: 68px; padding: 0 14px; }
+    .topbar .topbar-right .date-display,
+    .topbar .topbar-right .top-divider,
+    .topbar .topbar-right .profile-arrow,
+    .topbar .topbar-right .user-details { display: none; }
+}

@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายการแจ้งซ่อม | RepairSystem</title>
+
+    <link rel="stylesheet" href="repairs-admin.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="brand.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar : ใช้โครงสร้างเดียวกับ Dashboard Admin -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="logo.svg" alt="RepairSystem">
+            </div>
+
+            <div class="brand-text">
+                <h2>Repair<span>System</span></h2>
+                <small>Computer Repair Management</small>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <a href="dashboard-admin.html" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="repairs-admin.html" class="nav-link active">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>รายการแจ้งซ่อม</span>
+            </a>
+
+            <a href="users-admin.html" class="nav-link">
+                <i class="fa-solid fa-users"></i>
+                <span>จัดการผู้ใช้งาน</span>
+            </a>
+
+            <a href="technicians-admin.html" class="nav-link">
+                <i class="fa-solid fa-user-gear"></i>
+                <span>จัดการช่าง</span>
+            </a>
+
+            <div class="nav-label">MANAGEMENT</div>
+
+            <a href="parts-admin.html" class="nav-link">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>จัดการอะไหล่</span>
+            </a>
+
+            <a href="reports-admin.html" class="nav-link">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>รายงาน</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-help">
+                <div class="help-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+
+                <div>
+                    <strong>ต้องการความช่วยเหลือ?</strong>
+                    <small>ระบบจัดการแจ้งซ่อม RepairSystem</small>
+                </div>
+            </div>
+
+            <a href="#" class="bottom-link" id="profileBtn">
+                <i class="fa-regular fa-user"></i>
+                ข้อมูลผู้ดูแลระบบ
+            </a>
+
+            <a href="#" class="bottom-link logout" id="logoutBtn">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                ออกจากระบบ
+            </a>
+
+        </div>
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar : ใช้โครงสร้างเดียวกับ Dashboard Admin -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="เปิดเมนู">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2>รายการแจ้งซ่อม</h2>
+                    <p>Workspace / จัดการรายการแจ้งซ่อมทั้งหมด</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="date-display">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate">-</span>
+                </div>
+
+                <div class="top-divider"></div>
+
+                <div class="user-profile">
+                    <div class="user-avatar" id="userAvatar">A</div>
+
+                    <div class="user-details">
+                        <strong id="adminName">Administrator</strong>
+                        <span>ผู้ดูแลระบบ</span>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-down profile-arrow"></i>
+                </div>
+
+            </div>
+        </header>
+
+
+        <!-- Page Content -->
+        <div class="content">
+
+            <!-- Page Heading -->
+            <section class="page-heading">
+
+                <div>
+                    <span class="page-tag">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                        REPAIR MANAGEMENT
+                    </span>
+
+                    <h1>รายการแจ้งซ่อม</h1>
+
+                    <p>
+                        จัดการ ตรวจสอบ และติดตามรายการแจ้งซ่อมทั้งหมดภายในระบบ
+                    </p>
+                </div>
+
+                <button class="primary-btn" id="addRepairBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    เพิ่มรายการแจ้งซ่อม
+                </button>
+
+            </section>
+
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon icon-blue">
+                            <i class="fa-solid fa-clipboard-list"></i>
+                        </div>
+                        <span class="stat-label">งานซ่อมทั้งหมด</span>
+                    </div>
+
+                    <h2 id="totalRepairs">0</h2>
+
+                    <div class="stat-bottom">
+                        <span>รายการแจ้งซ่อมทั้งหมด</span>
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon icon-orange">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <span class="stat-label">รอดำเนินการ</span>
+                    </div>
+
+                    <h2 id="pendingRepairs">0</h2>
+
+                    <div class="stat-bottom">
+                        <span>งานที่รอตรวจสอบ</span>
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon icon-purple">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <span class="stat-label">กำลังดำเนินการ</span>
+                    </div>
+
+                    <h2 id="workingRepairs">0</h2>
+
+                    <div class="stat-bottom">
+                        <span>งานที่อยู่ระหว่างซ่อม</span>
+                        <i class="fa-solid fa-rotate"></i>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon icon-green">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <span class="stat-label">ซ่อมเสร็จแล้ว</span>
+                    </div>
+
+                    <h2 id="completedRepairs">0</h2>
+
+                    <div class="stat-bottom">
+                        <span>งานที่ดำเนินการเสร็จสิ้น</span>
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- Repair List -->
+            <section class="panel repair-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>ข้อมูลรายการแจ้งซ่อม</h3>
+                        <p>รายการแจ้งซ่อมทั้งหมดจากครูและนักเรียนภายในวิทยาลัย</p>
+                    </div>
+
+                    <div class="table-summary">
+                        <i class="fa-solid fa-database"></i>
+                        <span id="tableSummary">ข้อมูลทั้งหมด 0 รายการ</span>
+                    </div>
+                </div>
+
+
+                <!-- Filters -->
+                <div class="filter-toolbar">
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="ค้นหารหัสงาน ชื่อผู้แจ้ง หรืออุปกรณ์..."
+                        >
+                    </div>
+
+                    <div class="filter-group">
+
+                        <select id="statusFilter">
+                            <option value="">ทุกสถานะ</option>
+                            <option value="รับเครื่องแล้ว">รับเครื่องแล้ว</option>
+                            <option value="กำลังตรวจสอบ">กำลังตรวจสอบ</option>
+                            <option value="รอลูกค้าอนุมัติ">รอลูกค้าอนุมัติ</option>
+                            <option value="กำลังซ่อม">กำลังซ่อม</option>
+                            <option value="รออะไหล่">รออะไหล่</option>
+                            <option value="ซ่อมเสร็จ">ซ่อมเสร็จ</option>
+                            <option value="ชำระเงินแล้ว">ชำระเงินแล้ว</option>
+                            <option value="ส่งมอบแล้ว">ส่งมอบแล้ว</option>
+                            <option value="ไม่รับซ่อม">ไม่รับซ่อม</option>
+                        </select>
+
+                        <select id="deviceFilter">
+                            <option value="">อุปกรณ์ทั้งหมด</option>
+                            <option value="คอมพิวเตอร์">คอมพิวเตอร์</option>
+                            <option value="โน้ตบุ๊ก">โน้ตบุ๊ก</option>
+                            <option value="เครื่องพิมพ์">เครื่องพิมพ์</option>
+                            <option value="อุปกรณ์เครือข่าย">อุปกรณ์เครือข่าย</option>
+                            <option value="อื่น ๆ">อื่น ๆ</option>
+                        </select>
+
+                        <select id="technicianFilter">
+                            <option value="">ช่างทั้งหมด</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Table -->
+                <div class="table-scroll">
+
+                    <table class="repair-table">
+                        <thead>
+                            <tr>
+                                <th>รหัสงาน</th>
+                                <th>วันที่แจ้ง</th>
+                                <th>ผู้แจ้งซ่อม</th>
+                                <th>ประเภทผู้แจ้ง</th>
+                                <th>อุปกรณ์</th>
+                                <th>รายละเอียดปัญหา</th>
+                                <th>ช่างผู้รับผิดชอบ</th>
+                                <th>สถานะ</th>
+                                <th class="action-heading">จัดการ</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="repairTable">
+                            <tr>
+                                <td colspan="9" class="empty-state">
+                                    <i class="fa-solid fa-folder-open"></i>
+                                    <span>กำลังโหลดข้อมูลรายการแจ้งซ่อม...</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+
+                <div class="table-footer">
+                    <span id="resultCount">แสดงข้อมูล 0 รายการ</span>
+                </div>
+
+            </section>
+
+
+            <footer class="footer">
+                <span>© 2026 RepairSystem</span>
+                <span>Computer Repair Management System</span>
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+<!-- Add / Edit Modal -->
+<div class="modal-overlay" id="repairModal">
+
+    <div class="modal modal-large">
+
+        <div class="modal-header">
+            <div>
+                <h3 id="modalTitle">เพิ่มรายการแจ้งซ่อม</h3>
+                <p>กรอกข้อมูลรายละเอียดรายการแจ้งซ่อม</p>
+            </div>
+
+            <button type="button" class="modal-close" id="closeModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+
+        <form id="repairForm">
+
+            <div class="modal-body">
+
+                <input type="hidden" id="editId">
+
+                <div class="form-section-title">
+                    <i class="fa-solid fa-user"></i>
+                    ข้อมูลผู้แจ้งซ่อม
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="reporter">ชื่อผู้แจ้งซ่อม <span>*</span></label>
+                        <input type="text" id="reporter" required placeholder="กรอกชื่อผู้แจ้งซ่อม">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reporterRole">บทบาทผู้แจ้ง <span>*</span></label>
+                        <select id="reporterRole" required>
+                            <option value="user">ผู้ใช้งาน</option>
+                            <option value="staff">เจ้าหน้าที่</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="reporterTypeWrap">
+                        <label for="reporterType">ประเภทผู้แจ้ง</label>
+                        <select id="reporterType">
+                            <option value="student">นักเรียน</option>
+                            <option value="teacher">ครู</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">เบอร์โทรศัพท์</label>
+                        <input type="tel" id="phone" placeholder="กรอกเบอร์โทรศัพท์">
+                    </div>
+
+                </div>
+
+
+                <div class="form-section-title">
+                    <i class="fa-solid fa-computer"></i>
+                    ข้อมูลอุปกรณ์และปัญหา
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="device">อุปกรณ์ <span>*</span></label>
+                        <select id="device" required>
+                            <option value="">เลือกประเภทอุปกรณ์</option>
+                            <option value="คอมพิวเตอร์">คอมพิวเตอร์</option>
+                            <option value="โน้ตบุ๊ก">โน้ตบุ๊ก</option>
+                            <option value="เครื่องพิมพ์">เครื่องพิมพ์</option>
+                            <option value="อุปกรณ์เครือข่าย">อุปกรณ์เครือข่าย</option>
+                            <option value="อื่น ๆ">อื่น ๆ</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="repairDate">วันที่แจ้งซ่อม <span>*</span></label>
+                        <input type="date" id="repairDate" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="problem">รายละเอียดปัญหา <span>*</span></label>
+                        <textarea id="problem" rows="4" required placeholder="อธิบายอาการเสียหรือปัญหาที่พบ"></textarea>
+                    </div>
+
+                </div>
+
+
+                <div class="form-section-title">
+                    <i class="fa-solid fa-user-gear"></i>
+                    การมอบหมายงาน
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="technician">ช่างผู้รับผิดชอบ</label>
+                        <select id="technician">
+                            <option value="">ยังไม่มอบหมายช่าง</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status">สถานะงานซ่อม</label>
+                        <select id="status">
+                            <option value="รับเครื่องแล้ว">รับเครื่องแล้ว</option>
+                            <option value="กำลังตรวจสอบ">กำลังตรวจสอบ</option>
+                            <option value="รอลูกค้าอนุมัติ">รอลูกค้าอนุมัติ</option>
+                            <option value="กำลังซ่อม">กำลังซ่อม</option>
+                            <option value="รออะไหล่">รออะไหล่</option>
+                            <option value="ซ่อมเสร็จ">ซ่อมเสร็จ</option>
+                            <option value="ชำระเงินแล้ว">ชำระเงินแล้ว</option>
+                            <option value="ส่งมอบแล้ว">ส่งมอบแล้ว</option>
+                            <option value="ไม่รับซ่อม">ไม่รับซ่อม</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+                <button type="button" class="secondary-btn" id="cancelBtn">
+                    ยกเลิก
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    บันทึกข้อมูล
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+
+<!-- Detail Modal -->
+<div class="modal-overlay" id="detailModal">
+
+    <div class="modal modal-large">
+
+        <div class="modal-header">
+            <div>
+                <h3>รายละเอียดงานซ่อม</h3>
+                <p>ข้อมูลและประวัติการดำเนินงานของรายการแจ้งซ่อม</p>
+            </div>
+
+            <button type="button" class="modal-close" id="closeDetailModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="modal-body">
+            <div id="detailContent"></div>
+
+            <div class="history-section">
+                <div class="form-section-title">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    ประวัติการดำเนินงาน
+                </div>
+
+                <div id="repairHistory"></div>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="secondary-btn" id="closeDetailBottom">
+                ปิดหน้าต่าง
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script src="session-tab.js"></script>
+    <script src="data-migration.js"></script>
+    <script src="notifications-shared.js" defer></script>
+    
+
+<script src="parts-shared.js"></script>
+<script src="repairs-admin.js"></script>
+
+<script src="role-profile-date.js"></script>
+</body>
+</html>
