@@ -3,5 +3,5 @@
    ห้ามใส่ secret key หรือ service_role key ลงในไฟล์นี้เด็ดขาด เพราะไฟล์นี้เปิดดูได้โดยทุกคน */
 window.SUPABASE_CONFIG = {
     url: "https://ejzcfsdnzylwjkmnktio.supabase.co",
-    key: "PASTE_PUBLISHABLE_KEY_HERE"
+    key: "sb_publishable_59uIwJorEHh8e7lGRwxFIg_qwYDyHiM"
 };
