@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จัดการผู้ใช้งาน | RepairSystem</title>
+
+    <link rel="stylesheet" href="users-admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="brand.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="logo.svg" alt="RepairSystem">
+            </div>
+            <div class="brand-text">
+                <h2>Repair<span>System</span></h2>
+                <small>Computer Repair Management</small>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <a href="dashboard-admin.html" class="nav-link">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="repairs-admin.html" class="nav-link">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <span>รายการแจ้งซ่อม</span>
+            </a>
+
+            <a href="users-admin.html" class="nav-link active">
+                <i class="fa-solid fa-users"></i>
+                <span>จัดการผู้ใช้งาน</span>
+            </a>
+
+            <a href="technicians-admin.html" class="nav-link">
+                <i class="fa-solid fa-user-gear"></i>
+                <span>จัดการช่างเทคนิค</span>
+            </a>
+
+            <div class="nav-label">MANAGEMENT</div>
+
+            <a href="parts-admin.html" class="nav-link">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>จัดการอะไหล่</span>
+            </a>
+
+            <a href="reports-admin.html" class="nav-link">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>รายงานสรุป</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help">
+                <div class="help-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <div>
+                    <strong>ต้องการความช่วยเหลือ?</strong>
+                    <span>ติดต่อผู้ดูแลระบบ</span>
+                </div>
+            </div>
+
+            <a href="#" class="bottom-link" id="profileBtn">
+                <i class="fa-regular fa-user"></i>
+                <span>ข้อมูลส่วนตัว</span>
+            </a>
+
+            <a href="#" class="bottom-link logout" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>ออกจากระบบ</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2>จัดการผู้ใช้งาน</h2>
+                    <p>Management / จัดการผู้ใช้งาน</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date-display">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate">-</span>
+                </div>
+
+                <div class="top-divider"></div>
+
+                <div class="user-profile" id="profileBtnTop">
+                    <div class="user-avatar" id="userAvatar">A</div>
+                    <div class="user-details">
+                        <strong id="adminName">Administrator</strong>
+                        <span>ผู้ดูแลระบบ</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down profile-arrow"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <div class="content">
+
+            <section class="page-heading">
+                <div>
+                    <h1>จัดการผู้ใช้งาน</h1>
+                    <p>จัดการบัญชีผู้ใช้งานและกำหนดสิทธิ์การเข้าใช้งานระบบ</p>
+                </div>
+
+                <button class="btn-primary" id="addUserBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    เพิ่มผู้ใช้งาน
+                </button>
+            </section>
+
+            <!-- SUMMARY CARDS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <span>ผู้ใช้งานทั้งหมด</span>
+                        <h2 id="totalUsers">0</h2>
+                        <small>บัญชีผู้ใช้งานในระบบ</small>
+                    </div>
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <span>ผู้ดูแลระบบ</span>
+                        <h2 id="adminCount">0</h2>
+                        <small>Administrator</small>
+                    </div>
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <span>เจ้าหน้าที่</span>
+                        <h2 id="staffCount">0</h2>
+                        <small>Staff</small>
+                    </div>
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <span>ช่างเทคนิค</span>
+                        <h2 id="technicianCount">0</h2>
+                        <small>Technician</small>
+                    </div>
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- USER TABLE -->
+            <section class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>รายการผู้ใช้งาน</h3>
+                        <p>ข้อมูลบัญชีผู้ใช้งานทั้งหมดในระบบ</p>
+                    </div>
+
+                    <div class="total-label">
+                        <i class="fa-solid fa-users"></i>
+                        <span id="resultCount">0 รายการ</span>
+                    </div>
+                </div>
+
+                <div class="toolbar">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="ค้นหาชื่อผู้ใช้งาน ชื่อบัญชี หรืออีเมล..."
+                        >
+                    </div>
+
+                    <div class="filter-box">
+                        <i class="fa-solid fa-filter"></i>
+                        <select id="roleFilter">
+                            <option value="">สิทธิ์ทั้งหมด</option>
+                            <option value="admin">ผู้ดูแลระบบ</option>
+                            <option value="staff">เจ้าหน้าที่</option>
+                            <option value="technician">ช่างเทคนิค</option>
+                            <option value="user">ครู / บุคลากร</option>
+                            <option value="student">นักเรียน / นักศึกษา</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ลำดับ</th>
+                                <th>ชื่อ - นามสกุล</th>
+                                <th>ชื่อบัญชี</th>
+                                <th>อีเมล</th>
+                                <th>สิทธิ์การใช้งาน</th>
+                                <th class="text-center">จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTable">
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    กำลังโหลดข้อมูล...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    <span id="tableSummary">แสดงข้อมูลผู้ใช้งาน</span>
+                </div>
+
+            </section>
+
+            <footer class="page-footer">
+                <span>© 2026 RepairSystem - Computer Repair Management System</span>
+                <span>Chonburi Technical College</span>
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- USER MODAL -->
+<div class="modal" id="userModal">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+
+    <div class="modal-content">
+        <div class="modal-header">
+            <div>
+                <h3 id="modalTitle">เพิ่มผู้ใช้งาน</h3>
+                <p id="modalHint">กรอกข้อมูลบัญชีผู้ใช้งาน</p>
+            </div>
+
+            <button class="modal-close" id="closeModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="userForm">
+
+            <input type="hidden" id="editIndex" value="-1">
+
+            <div class="form-group">
+                <label for="fullName">ชื่อ - นามสกุล <span>*</span></label>
+                <div class="input-wrap">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" id="fullName" placeholder="กรอกชื่อและนามสกุล" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="username">ชื่อบัญชีผู้ใช้ <span>*</span></label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="username" placeholder="กรอกชื่อบัญชีผู้ใช้" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">อีเมล</label>
+                <div class="input-wrap">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" id="email" placeholder="example@email.com">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">รหัสผ่าน <span id="passwordRequired">*</span></label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" placeholder="กรอกรหัสผ่าน">
+                </div>
+                <small class="field-hint" id="passwordHint">
+                    กำหนดรหัสผ่านอย่างน้อย 4 ตัวอักษร
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label for="role">สิทธิ์การใช้งาน <span>*</span></label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <select id="role" required>
+                        <option value="">เลือกสิทธิ์การใช้งาน</option>
+                        <option value="admin">ผู้ดูแลระบบ</option>
+                        <option value="staff">เจ้าหน้าที่</option>
+                        <option value="technician">ช่างเทคนิค</option>
+                        <option value="user">ครู / บุคลากร</option>
+                        <option value="student">นักเรียน / นักศึกษา</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" id="cancelBtn">
+                    ยกเลิก
+                </button>
+                <button type="submit" class="btn-primary">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    บันทึกข้อมูล
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script src="session-tab.js"></script>
+    <script src="notifications-shared.js" defer></script>
+    
+<script src="users-admin.js"></script>
+<script src="role-profile-date.js"></script>
+</body>
+</html>

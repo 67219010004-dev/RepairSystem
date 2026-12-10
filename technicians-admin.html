@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จัดการช่างเทคนิค | RepairSystem</title>
+
+    <link rel="stylesheet" href="technicians-admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="brand.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="logo.svg" alt="RepairSystem">
+            </div>
+            <div class="brand-text">
+                <h2>Repair<span>System</span></h2>
+                <small>Computer Repair Management</small>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <a href="dashboard-admin.html" class="nav-link">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="repairs-admin.html" class="nav-link">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <span>รายการแจ้งซ่อม</span>
+            </a>
+
+            <a href="users-admin.html" class="nav-link">
+                <i class="fa-solid fa-users"></i>
+                <span>จัดการผู้ใช้งาน</span>
+            </a>
+
+            <a href="technicians-admin.html" class="nav-link active">
+                <i class="fa-solid fa-user-gear"></i>
+                <span>จัดการช่างเทคนิค</span>
+            </a>
+
+            <div class="nav-label">MANAGEMENT</div>
+
+            <a href="parts-admin.html" class="nav-link">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>จัดการอะไหล่</span>
+            </a>
+
+            <a href="reports-admin.html" class="nav-link">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>รายงานสรุป</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help">
+                <div class="help-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <div>
+                    <strong>ต้องการความช่วยเหลือ?</strong>
+                    <span>ติดต่อผู้ดูแลระบบ</span>
+                </div>
+            </div>
+
+            <a href="#" class="bottom-link" id="profileBtn">
+                <i class="fa-regular fa-user"></i>
+                <span>ข้อมูลส่วนตัว</span>
+            </a>
+
+            <a href="#" class="bottom-link logout" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>ออกจากระบบ</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h2>จัดการช่างเทคนิค</h2>
+                    <p>Management / จัดการช่างเทคนิค</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date-display">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate">-</span>
+                </div>
+
+                <div class="top-divider"></div>
+
+                <div class="user-profile" id="profileBtnTop">
+                    <div class="user-avatar" id="userAvatar">A</div>
+                    <div class="user-details">
+                        <strong id="adminName">Administrator</strong>
+                        <span>ผู้ดูแลระบบ</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down profile-arrow"></i>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+
+            <section class="page-heading">
+                <div>
+                    <h1>จัดการช่างเทคนิค</h1>
+                    <p>จัดการข้อมูลช่างเทคนิค ตรวจสอบสถานะ และติดตามภาระงาน</p>
+                </div>
+
+                <button class="btn-primary" id="addTechnicianBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    เพิ่มช่างเทคนิค
+                </button>
+            </section>
+
+            <!-- SUMMARY -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <span>ช่างเทคนิคทั้งหมด</span>
+                        <h2 id="totalTechnicians">0</h2>
+                        <small>Technicians</small>
+                    </div>
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <span>กำลังปฏิบัติงาน</span>
+                        <h2 id="activeTechnicians">0</h2>
+                        <small>Active technicians</small>
+                    </div>
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <span>ปิดใช้งาน</span>
+                        <h2 id="inactiveTechnicians">0</h2>
+                        <small>Inactive technicians</small>
+                    </div>
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-user-slash"></i>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <span>งานที่ได้รับมอบหมาย</span>
+                        <h2 id="totalAssignedJobs">0</h2>
+                        <small>Assigned repair jobs</small>
+                    </div>
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- TECHNICIAN LIST -->
+            <section class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>รายชื่อช่างเทคนิค</h3>
+                        <p>ข้อมูลช่างเทคนิคและภาระงานที่ได้รับมอบหมาย</p>
+                    </div>
+
+                    <div class="total-label">
+                        <i class="fa-solid fa-user-gear"></i>
+                        <span id="resultCount">0 รายการ</span>
+                    </div>
+                </div>
+
+                <div class="toolbar">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="ค้นหาชื่อช่าง รหัสช่าง หรือเบอร์โทรศัพท์..."
+                        >
+                    </div>
+
+                    <div class="filter-box">
+                        <i class="fa-solid fa-filter"></i>
+                        <select id="statusFilter">
+                            <option value="">สถานะทั้งหมด</option>
+                            <option value="active">กำลังปฏิบัติงาน</option>
+                            <option value="inactive">ปิดใช้งาน</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>รหัสช่าง</th>
+                                <th>ข้อมูลช่างเทคนิค</th>
+                                <th>เบอร์โทรศัพท์</th>
+                                <th>ความเชี่ยวชาญ</th>
+                                <th class="text-center">งานที่ได้รับ</th>
+                                <th class="text-center">สถานะ</th>
+                                <th class="text-center">จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="technicianTable">
+                            <tr>
+                                <td colspan="7" class="empty-state">
+                                    กำลังโหลดข้อมูล...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    <span id="tableSummary">แสดงข้อมูลช่างเทคนิค</span>
+                </div>
+
+            </section>
+
+            <!-- WORKLOAD -->
+            <section class="panel workload-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>ภาระงานของช่างเทคนิค</h3>
+                        <p>สรุปจำนวนงานที่ได้รับมอบหมายแยกตามช่าง</p>
+                    </div>
+                    <div class="total-label">
+                        <i class="fa-solid fa-chart-simple"></i>
+                        ภาพรวมงานซ่อม
+                    </div>
+                </div>
+
+                <div class="workload-list" id="workloadList">
+                    <div class="empty-state">ยังไม่มีข้อมูลงานซ่อม</div>
+                </div>
+            </section>
+
+            <footer class="page-footer">
+                <span>© 2026 RepairSystem - Computer Repair Management System</span>
+                <span>Chonburi Technical College</span>
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- TECHNICIAN MODAL -->
+<div class="modal" id="technicianModal">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+
+    <div class="modal-content">
+        <div class="modal-header">
+            <div>
+                <h3 id="modalTitle">เพิ่มช่างเทคนิค</h3>
+                <p id="modalHint">กรอกข้อมูลช่างเทคนิค</p>
+            </div>
+
+            <button class="modal-close" id="closeModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="technicianForm">
+
+            <input type="hidden" id="editIndex" value="-1">
+
+            <div class="form-group">
+                <label for="technicianName">ชื่อ - นามสกุล <span>*</span></label>
+                <div class="input-wrap">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" id="technicianName"
+                        placeholder="กรอกชื่อช่างเทคนิค" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="technicianPhone">เบอร์โทรศัพท์</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel" id="technicianPhone"
+                        placeholder="กรอกเบอร์โทรศัพท์">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="technicianEmail">อีเมล</label>
+                <div class="input-wrap">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" id="technicianEmail"
+                        placeholder="example@email.com">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="technicianSpecialty">ความเชี่ยวชาญ</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-toolbox"></i>
+                    <select id="technicianSpecialty">
+                        <option value="ซ่อมคอมพิวเตอร์">ซ่อมคอมพิวเตอร์</option>
+                        <option value="ฮาร์ดแวร์">ฮาร์ดแวร์</option>
+                        <option value="ซอฟต์แวร์">ซอฟต์แวร์</option>
+                        <option value="ระบบเครือข่าย">ระบบเครือข่าย</option>
+                        <option value="อุปกรณ์ต่อพ่วง">อุปกรณ์ต่อพ่วง</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="technicianStatus">สถานะการทำงาน</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-toggle-on"></i>
+                    <select id="technicianStatus">
+                        <option value="active">กำลังปฏิบัติงาน</option>
+                        <option value="inactive">ปิดใช้งาน</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" id="cancelBtn">
+                    ยกเลิก
+                </button>
+                <button type="submit" class="btn-primary">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    บันทึกข้อมูล
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script src="session-tab.js"></script>
+    <script src="data-migration.js"></script>
+    <script src="notifications-shared.js" defer></script>
+    
+
+<script src="technicians-admin.js"></script>
+<script src="role-profile-date.js"></script>
+</body>
+</html>

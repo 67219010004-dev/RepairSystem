@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติดตามสถานะ | RepairSystem</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="tracking-user.css">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="brand.css">
+</head>
+<body>
+
+<div class="app">
+    <!-- SIDEBAR: ใช้โครงสร้างเดียวกับ request-user.html -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-logo"><img src="logo.svg" alt="RepairSystem"></div>
+            <div class="brand-text">
+                <h2>Repair<span>System</span></h2>
+                <p>COMPUTER REPAIR SYSTEM</p>
+            </div>
+        </div>
+
+        <div class="sidebar-label">เมนูหลัก</div>
+        <nav class="nav-menu">
+            <a href="home-user.html" class="nav-link">
+                <i class="fa-solid fa-house"></i><span>หน้าแรก</span>
+            </a>
+            <a href="request-user.html" class="nav-link">
+                <i class="fa-solid fa-file-circle-plus"></i><span>แจ้งซ่อม</span>
+            </a>
+            <a href="tracking-user.html" class="nav-link active">
+                <i class="fa-solid fa-list-check"></i><span>ติดตามสถานะ</span>
+            </a>
+            <a href="history-user.html" class="nav-link">
+                <i class="fa-solid fa-clock-rotate-left"></i><span>ประวัติการแจ้งซ่อม</span>
+            </a>
+            <a href="profile-user.html" class="nav-link">
+                <i class="fa-solid fa-user"></i><span>ข้อมูลส่วนตัว</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon"><i class="fa-solid fa-headset"></i></div>
+                <h4>ต้องการความช่วยเหลือ?</h4>
+                <p>ติดต่อเจ้าหน้าที่เพื่อสอบถามข้อมูลเพิ่มเติม</p>
+            </div>
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>ออกจากระบบ</span>
+            </button>
+            <div class="sidebar-footer">© 2026 RepairSystem</div>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h3>ติดตามสถานะงานซ่อม</h3>
+                    <p>ตรวจสอบความคืบหน้าคำขอแจ้งซ่อมของคุณ</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="top-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate"></span>
+                </div>
+                <div class="top-divider"></div>
+                <div class="user-profile">
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                    <div class="user-meta">
+                        <strong id="headerName">ผู้ใช้งาน</strong>
+                        <span>ครู / อาจารย์</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-content">
+            <div class="page-intro">
+                <div>
+                    <div class="breadcrumb">
+                        หน้าแรก <i class="fa-solid fa-chevron-right"></i> ติดตามสถานะ
+                    </div>
+                    <h1>ติดตามสถานะงานซ่อม</h1>
+                    <p>ตรวจสอบสถานะและรายละเอียดการดำเนินงานซ่อมอุปกรณ์ของคุณ</p>
+                </div>
+                <div class="intro-icon"><i class="fa-solid fa-list-check"></i></div>
+            </div>
+
+            <div class="notice-box">
+                <i class="fa-solid fa-circle-info"></i>
+                <div>
+                    <strong>ข้อมูลการติดตามงานซ่อม</strong>
+                    <p>คุณสามารถเลือกคำขอแจ้งซ่อมเพื่อดูรายละเอียด ช่างผู้รับผิดชอบ และความคืบหน้าของงานได้</p>
+                </div>
+            </div>
+
+            <!-- SUMMARY -->
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="summary-icon blue"><i class="fa-solid fa-file-circle-check"></i></div>
+                    <div class="summary-info">
+                        <span>แจ้งซ่อมทั้งหมด</span>
+                        <strong id="totalCount">0</strong>
+                        <small>รายการแจ้งซ่อมของคุณ</small>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon orange"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                    <div class="summary-info">
+                        <span>กำลังดำเนินการ</span>
+                        <strong id="processingCount">0</strong>
+                        <small>รายการที่อยู่ระหว่างดำเนินงาน</small>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon green"><i class="fa-solid fa-circle-check"></i></div>
+                    <div class="summary-info">
+                        <span>ซ่อมเสร็จแล้ว</span>
+                        <strong id="completedCount">0</strong>
+                        <small>รายการที่ดำเนินการเสร็จสิ้น</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tracking-layout">
+                <!-- REPAIR LIST -->
+                <section class="content-panel repair-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>รายการแจ้งซ่อมของฉัน</h2>
+                            <p>เลือกงานที่ต้องการตรวจสอบรายละเอียด</p>
+                        </div>
+                        <div class="panel-heading-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+                    </div>
+
+                    <div class="filter-row">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="searchRepair" placeholder="ค้นหาเลขที่แจ้งซ่อมหรืออุปกรณ์...">
+                        </div>
+                        <select id="statusFilter">
+                            <option value="all">ทุกสถานะ</option>
+                            <option value="รอดำเนินการ">รอดำเนินการ</option>
+                            <option value="รับเครื่องแล้ว">รับเครื่องแล้ว</option>
+                            <option value="กำลังตรวจสอบ">กำลังตรวจสอบ</option>
+                            <option value="รอลูกค้าอนุมัติ">รอลูกค้าอนุมัติ</option>
+                            <option value="กำลังซ่อม">กำลังซ่อม</option>
+                            <option value="รออะไหล่">รออะไหล่</option>
+                            <option value="ซ่อมเสร็จ">ซ่อมเสร็จ</option>
+                            <option value="ชำระเงินแล้ว">ชำระเงินแล้ว</option>
+                            <option value="ส่งมอบแล้ว">ส่งมอบแล้ว</option>
+                            <option value="ไม่รับซ่อม">ไม่รับซ่อม</option>
+                        </select>
+                    </div>
+
+                    <div class="repair-list" id="repairList">
+                        <!-- JavaScript แสดงรายการ -->
+                    </div>
+                </section>
+
+                <!-- REPAIR DETAIL -->
+                <section class="content-panel detail-panel" id="detailPanel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>รายละเอียดงานซ่อม</h2>
+                            <p>ข้อมูลและความคืบหน้าของรายการที่เลือก</p>
+                        </div>
+                        <div class="panel-heading-icon"><i class="fa-solid fa-file-lines"></i></div>
+                    </div>
+
+                    <div class="detail-empty" id="detailEmpty">
+                        <div class="empty-icon"><i class="fa-solid fa-hand-pointer"></i></div>
+                        <h3>ยังไม่ได้เลือกรายการ</h3>
+                        <p>กรุณาเลือกรายการแจ้งซ่อมจากด้านซ้าย เพื่อดูรายละเอียดและติดตามสถานะ</p>
+                    </div>
+
+                    <div class="detail-content" id="detailContent" hidden>
+                        <div class="detail-top">
+                            <div>
+                                <span class="detail-label">เลขที่แจ้งซ่อม</span>
+                                <h3 id="detailRepairId">-</h3>
+                            </div>
+                            <span class="status-badge" id="detailStatus">-</span>
+                        </div>
+
+                        <div class="device-info">
+                            <div class="device-icon"><i class="fa-solid fa-computer"></i></div>
+                            <div>
+                                <span>อุปกรณ์ที่แจ้งซ่อม</span>
+                                <strong id="detailDevice">-</strong>
+                                <small id="detailAsset">หมายเลขครุภัณฑ์: -</small>
+                            </div>
+                        </div>
+
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span><i class="fa-regular fa-calendar"></i> วันที่แจ้งซ่อม</span>
+                                <strong id="detailDate">-</strong>
+                            </div>
+                            <div class="detail-item">
+                                <span><i class="fa-solid fa-location-dot"></i> สถานที่ตั้ง</span>
+                                <strong id="detailLocation">-</strong>
+                            </div>
+                            <div class="detail-item">
+                                <span><i class="fa-solid fa-user-gear"></i> ช่างผู้รับผิดชอบ</span>
+                                <strong id="detailTechnician">รอมอบหมาย</strong>
+                            </div>
+                            <div class="detail-item">
+                                <span><i class="fa-solid fa-bolt"></i> ความเร่งด่วน</span>
+                                <strong id="detailPriority">-</strong>
+                            </div>
+                        </div>
+
+                        <div class="problem-box">
+                            <span>หัวข้อปัญหา</span>
+                            <strong id="detailProblemTitle">-</strong>
+                            <p id="detailProblem">-</p>
+                        </div>
+
+                        <div class="timeline-section">
+                            <div class="timeline-heading">
+                                <div>
+                                    <h3>ความคืบหน้าการซ่อม</h3>
+                                    <p>ลำดับขั้นตอนการดำเนินงาน</p>
+                                </div>
+                                <i class="fa-solid fa-route"></i>
+                            </div>
+                            <div class="timeline" id="repairTimeline"></div>
+                        </div>
+
+                        <div class="updated-info">
+                            <i class="fa-regular fa-clock"></i>
+                            <span>อัปเดตล่าสุด: <strong id="detailUpdated">-</strong></span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="page-footer">
+                <span>© 2026 RepairSystem - Computer Repair System</span>
+                <span>วิทยาลัยเทคนิคชลบุรี</span>
+            </footer>
+        </section>
+    </main>
+</div>
+
+<script src="session-tab.js"></script>
+    <script src="data-migration.js"></script>
+    <script src="notifications-shared.js" defer></script>
+    
+
+<script src="parts-shared.js"></script>
+<script src="tracking-user.js"></script>
+<script src="role-profile-date.js"></script>
+</body>
+</html>
