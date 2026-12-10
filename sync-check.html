@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ตรวจสอบการซิงก์ | RepairSystem</title>
+<style>
+    body { font-family: system-ui, "Prompt", sans-serif; margin: 0; padding: 20px; background: #f5f7fb; color: #24334b; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    p.sub { margin: 0 0 18px; color: #8a97aa; font-size: 14px; }
+    .box { background: #fff; border: 1px solid #edf0f5; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .box h2 { font-size: 15px; margin: 0 0 10px; }
+    .ok { color: #16a34a; } .bad { color: #dc2626; } .warn { color: #d97706; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    td, th { text-align: left; padding: 6px 4px; border-bottom: 1px solid #edf0f5; }
+    button { width: 100%; padding: 14px; border: 0; border-radius: 12px; background: #2563eb; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+    button:disabled { background: #9db8ee; }
+    pre { white-space: pre-wrap; word-break: break-all; font-size: 13px; margin: 8px 0 0; }
+</style>
+<script src="supabase-config.js"></script>
+</head>
+<body>
+<h1>ตรวจสอบการซิงก์ข้อมูล</h1>
+<p class="sub">เปิดหน้านี้บนเครื่องที่มีข้อมูลอยู่ (เช่น โทรศัพท์) แล้วส่งภาพหน้าจอมาให้ผมดู</p>
+
+<div class="box"><h2>1. การเชื่อมต่อ Supabase</h2><div id="conn">กำลังตรวจ...</div></div>
+<div class="box"><h2>2. ข้อมูลที่อยู่ในเครื่องนี้</h2><div id="local">กำลังตรวจ...</div></div>
+<div class="box"><h2>3. ข้อมูลที่อยู่บน Supabase</h2><div id="remote">กำลังตรวจ...</div></div>
+<div class="box">
+    <h2>4. ส่งข้อมูลในเครื่องนี้ขึ้น Supabase</h2>
+    <button id="pushBtn" disabled>อัปโหลดข้อมูลในเครื่องนี้ขึ้น Supabase</button>
+    <pre id="pushOut"></pre>
+</div>
+
+<script>
+(function () {
+    var SHARED = ["repairRequests","repairTechnicians","repairWithdrawals","repairParts",
+                  "registeredUsers","repairSettings","repairNotifications","repairEquipment"];
+    var cfg = window.SUPABASE_CONFIG || {};
+    var $ = function (id) { return document.getElementById(id); };
+    var base = (cfg.url || "").replace(/\/+$/, "") + "/rest/v1/app_data";
+    var headers = { apikey: cfg.key, "Content-Type": "application/json" };
+    if ((cfg.key || "").indexOf("eyJ") === 0) headers.Authorization = "Bearer " + cfg.key;
+
+    var hasKey = cfg.key && cfg.key.indexOf("PASTE") !== 0;
+    $("conn").innerHTML = hasKey
+        ? '<span class="ok">✔ มี key ในไฟล์ตั้งค่าแล้ว</span><br>' + cfg.url
+        : '<span class="bad">✘ ยังไม่ได้ใส่ key ใน supabase-config.js</span>';
+
+    // ข้อมูลในเครื่อง
+    var rows = "";
+    var localHas = [];
+    SHARED.forEach(function (k) {
+        var v = localStorage.getItem(k);
+        if (v !== null) {
+            localHas.push(k);
+            var n = "";
+            try { var p = JSON.parse(v); n = Array.isArray(p) ? p.length + " รายการ" : "มีข้อมูล"; } catch (e) { n = "มีข้อมูล"; }
+            rows += "<tr><td>" + k + "</td><td class='ok'>" + n + "</td></tr>";
+        } else {
+            rows += "<tr><td>" + k + "</td><td style='color:#8a97aa'>ไม่มี</td></tr>";
+        }
+    });
+    $("local").innerHTML = "<table>" + rows + "</table>" +
+        (localHas.length ? "" : "<p class='warn'>เครื่องนี้ไม่มีข้อมูลของระบบเลยที่ลิงก์นี้ ถ้าเคยเห็นข้อมูลในโทรศัพท์ แปลว่าข้อมูลเก็บอยู่ที่ลิงก์อื่น ให้เปิดจากลิงก์เดิมนั้น</p>");
+
+    if (!hasKey) return;
+
+    function loadRemote() {
+        return fetch(base + "?select=key,updated_at", { headers: headers }).then(function (r) {
+            if (!r.ok) return r.text().then(function (t) { throw new Error("HTTP " + r.status + " " + t); });
+            return r.json();
+        }).then(function (list) {
+            if (!list.length) {
+                $("remote").innerHTML = "<span class='warn'>ตารางว่าง ยังไม่มีข้อมูลบน Supabase</span>";
+            } else {
+                $("remote").innerHTML = "<table>" + list.map(function (x) {
+                    return "<tr><td>" + x.key + "</td><td class='ok'>" + new Date(x.updated_at).toLocaleString("th-TH") + "</td></tr>";
+                }).join("") + "</table>";
+            }
+            return list;
+        }).catch(function (e) {
+            $("remote").innerHTML = "<span class='bad'>✘ อ่านจาก Supabase ไม่ได้</span><pre>" + e.message + "</pre>";
+            return null;
+        });
+    }
+
+    loadRemote().then(function (list) {
+        if (list !== null && localHas.length) $("pushBtn").disabled = false;
+    });
+
+    $("pushBtn").addEventListener("click", function () {
+        if (!confirm("ข้อมูลของเครื่องนี้จะถูกอัปโหลดทับข้อมูลชื่อเดียวกันบน Supabase ต้องการดำเนินการต่อหรือไม่?")) return;
+        var btn = $("pushBtn"); btn.disabled = true;
+        var out = $("pushOut"); out.textContent = "";
+        var payload = localHas.map(function (k) {
+            var raw = localStorage.getItem(k), val;
+            try { val = JSON.parse(raw); } catch (e) { val = raw; }
+            return { key: k, value: val, updated_at: new Date().toISOString() };
+        });
+        fetch(base + "?on_conflict=key", {
+            method: "POST",
+            headers: Object.assign({ Prefer: "resolution=merge-duplicates,return=minimal" }, headers),
+            body: JSON.stringify(payload)
+        }).then(function (r) {
+            if (!r.ok) return r.text().then(function (t) { throw new Error("HTTP " + r.status + " " + t); });
+            out.innerHTML = "<span class='ok'>✔ อัปโหลดสำเร็จ " + payload.length + " รายการ</span>";
+            return loadRemote();
+        }).catch(function (e) {
+            out.innerHTML = "<span class='bad'>✘ อัปโหลดไม่สำเร็จ</span>\n" + e.message;
+        }).finally(function () { btn.disabled = false; });
+    });
+})();
+</script>
+</body>
+</html>
